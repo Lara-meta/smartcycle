@@ -1,0 +1,181 @@
+.sc-layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* ── Sidebar ── */
+.sc-sidebar {
+    width: 220px;
+    min-height: 100vh;
+    background-color: #1e4d2b;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 200;
+}
+
+.sc-sidebar-logo {
+    padding: 1.5rem 1rem;
+    border-bottom: 1px solid #2d6e3e;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sc-sidebar-logo span {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+.sc-sidebar-logo .green {
+    color: #7dce82;
+}
+
+.sc-sidebar nav ul {
+    list-style: none;
+    padding: 1rem 0;
+    margin: 0;
+}
+
+.sc-sidebar nav ul li a {
+    display: block;
+    padding: 0.75rem 1.25rem;
+    color: #c8e6c9;
+    text-decoration: none;
+    font-size: 0.9rem;
+    border-left: 3px solid transparent;
+    transition: background-color 0.2s;
+}
+
+.sc-sidebar nav ul li a:hover,
+.sc-sidebar nav ul li a.active {
+    background-color: #2d6e3e;
+    color: #7dce82;
+    border-left: 3px solid #7dce82;
+}
+
+.sc-sidebar-footer {
+    margin-top: auto;
+    padding: 1rem 1.25rem;
+    border-top: 1px solid #2d6e3e;
+}
+
+.sc-sidebar-footer a {
+    color: #c8e6c9;
+    text-decoration: none;
+    font-size: 0.9rem;
+    display: block;
+    padding: 0.5rem 0;
+}
+
+.sc-sidebar-footer a:hover {
+    color: #7dce82;
+}
+
+/* ── Overlay (mobile only, sits behind sidebar) ── */
+.sc-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 150;
+}
+
+.sc-overlay.sc-overlay-active {
+    display: block;
+}
+
+/* ── Main content ── */
+.sc-main {
+    margin-left: 220px;
+    padding: 1.5rem;
+    width: calc(100% - 220px);
+    min-height: 100vh;
+    background-color: #f5f5f5;
+}
+
+/* ── Top bar inside main content area ── */
+.sc-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #ddd;
+}
+
+.sc-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.sc-topbar-right {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: #555;
+    font-size: 0.9rem;
+}
+
+/* ── Hamburger button ── */
+.sc-hamburger {
+    display: none;
+    background: #1e4d2b;
+    color: #ffffff;
+    border: none;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    line-height: 1;
+}
+
+/* ── Desktop: sidebar always visible ── */
+@media (min-width: 769px) {
+    .sc-sidebar {
+        left: 0;
+        transform: none;
+    }
+
+    .sc-hamburger {
+        display: none;
+    }
+
+    .sc-overlay {
+        display: none;
+    }
+}
+
+/* ── Mobile/Tablet: sidebar hidden, slides in on toggle ── */
+@media (max-width: 768px) {
+
+    .sc-sidebar {
+        transform: translateX(-220px);
+        transition: transform 0.3s ease;
+    }
+
+    .sc-sidebar.sc-sidebar-open {
+        transform: translateX(0);
+    }
+
+    .sc-main {
+        margin-left: 0;
+        width: 100%;
+        padding-top: 4rem;
+    }
+
+    .sc-hamburger {
+        display: block;
+        position: fixed;
+        top: 0.75rem;
+        left: 0.75rem;
+        z-index: 300;
+    }
+}
