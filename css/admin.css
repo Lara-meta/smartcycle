@@ -1,0 +1,177 @@
+* {
+    box-sizing: border-box;
+}
+
+
+.sc-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 2rem;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.sc-card h1 {
+    margin-top: 0;
+}
+
+
+.sc-search-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.sc-search-bar select,
+.sc-search-bar input,
+.sc-search-bar button {
+    height: 2.75rem;
+    font-size: 0.95rem;
+    border-radius: 8px;
+}
+
+.sc-search-bar select {
+    padding: 0 0.75rem;
+    border: 1px solid #d0d0d0;
+    background-color: #fff;
+}
+
+.sc-search-bar input {
+    flex: 1;
+    padding: 0 0.9rem;
+    border: 1px solid #d0d0d0;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.sc-search-bar input:focus {
+    outline: none;
+    border-color: #1b5e20;
+    box-shadow: 0 0 0 3px rgba(27, 94, 32, 0.15);
+}
+
+.sc-search-bar button {
+    background: linear-gradient(180deg, #2e7d32, #1b5e20);
+    color: #fff;
+    border: none;
+    padding: 0 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(27, 94, 32, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sc-search-bar button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(27, 94, 32, 0.4);
+}
+
+.sc-search-bar button:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 6px rgba(27, 94, 32, 0.35);
+}
+
+
+.sc-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin-top: 1rem;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.sc-table th {
+    background: linear-gradient(180deg, #2e7d32, #1b5e20);
+    color: #fff;
+    padding: 0.85rem 1rem;
+    text-align: left;
+    font-weight: 600;
+}
+
+.sc-table td {
+    padding: 0.85rem 1rem;
+    border-bottom: 1px solid #eeeeee;
+    vertical-align: middle;
+    background-color: #fff;
+}
+
+.sc-table tr:last-child td {
+    border-bottom: none;
+}
+
+.sc-table tr:hover td {
+    background-color: #f3f8f3;
+    transition: background-color 0.15s ease;
+}
+
+
+.sc-table-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.sc-btn-edit,
+.sc-btn-suspend,
+.sc-btn-activate {
+    display: inline-block;
+    font-size: 0.85rem;
+    background: none;
+    padding: 0.4rem 0.9rem;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.sc-btn-edit {
+    border: 1px solid #1b5e20;
+    color: #1b5e20;
+}
+
+.sc-btn-edit:hover {
+    background-color: #e8f5e9;
+    transform: translateY(-1px);
+}
+
+.sc-btn-suspend {
+    border: 1px solid #c62828;
+    color: #c62828;
+}
+
+.sc-btn-suspend:hover {
+    background-color: #ffebee;
+    transform: translateY(-1px);
+}
+
+.sc-btn-activate {
+    border: 1px solid #2e7d32;
+    color: #2e7d32;
+}
+
+.sc-btn-activate:hover {
+    background-color: #e8f5e9;
+    transform: translateY(-1px);
+}
+
+
+.sc-create-btn-wrapper {
+    text-align: right;
+    margin-top: 1.5rem;
+}
+
+.sc-btn-create {
+    display: inline-block;
+    background: linear-gradient(180deg, #2e7d32, #1b5e20);
+    color: #fff;
+    padding: 0.7rem 1.5rem;
+    border-radius: 8px;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(27, 94, 32, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sc-btn-create:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(27, 94, 32, 0.45);
+}
