@@ -30,7 +30,7 @@
             <?php elseif ($role === 'admin'): ?>
                 <a href="/smartcycle/admin/profile.php" class="sc-dropdown-link">Profile</a>
             <?php endif; ?>
-            <a href="/smartcycle/logout.php" class="sc-dropdown-logout">Logout</a>
+            <a href="../logout.php" class="sc-dropdown-logout">Logout</a>
         </div>
     </div>
 </header>

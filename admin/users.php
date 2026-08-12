@@ -77,50 +77,52 @@
                 <input type="text" name="search" placeholder="Search..." value="<?php echo htmlspecialchars($search); ?>">
                 <button type="submit">Search</button>
             </form>
-            <table class="sc-table">
-                <thead>
-                    <tr>
-                        <th>User ID</th>
-                        <th>Name</th>
-                        <th>Email</th>
-                        <th>Role</th>
-                        <th>Status</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($users as $user): ?>
-                        <?php
-                            $status = $user['Status'] ?? 'Active';
-                            $nextAction = ($status === 'Active') ? 'suspend' : 'activate';
-                            $btnLabel   = ($status === 'Active') ? 'Suspend' : 'Activate';
-                            $btnClass   = ($status === 'Active') ? 'sc-btn-suspend' : 'sc-btn-activate';
-                        ?>
-                    <tr>
-                        <td><?php echo str_pad($user['UserID'], 3, '0', STR_PAD_LEFT); ?></td>
-                        <td><?php echo htmlspecialchars($user['Name']); ?></td>
-                        <td><?php echo htmlspecialchars($user['Email']); ?></td>
-                        <td><?php echo htmlspecialchars(ucwords(str_replace('_', ' ', $user['Role']))); ?></td>
-                        <td><?php echo htmlspecialchars($status); ?></td>
-                        <td class="sc-table-actions">
-                            <a class="sc-btn-edit" href="/smartcycle/admin/edit_user.php?id=<?php echo $user['UserID']; ?>">Edit</a>
-                            <form method="POST" action="/smartcycle/admin/users.php">
-                                <input type="hidden" name="action" value="<?php echo $nextAction; ?>">
-                                <input type="hidden" name="user_id" value="<?php echo $user['UserID']; ?>">
-                                <button type="submit" class="<?php echo $btnClass; ?>"><?php echo $btnLabel; ?></button>
-                            </form>
-                        </td>
-                    </tr>
-                <?php endforeach; ?>
-                <?php if (empty($users)): ?>
-                    <tr>
-                        <td colspan="5">No users found.</td>
-                    </tr>
-                <?php endif; ?>
-                </tbody>
-            </table>
+            <div class="sc-table-scroll">
+                <table class="sc-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Role</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <?php foreach ($users as $user): ?>
+                            <?php
+                                $status = $user['Status'] ?? 'Active';
+                                $nextAction = ($status === 'Active') ? 'suspend' : 'activate';
+                                $btnLabel   = ($status === 'Active') ? 'Suspend' : 'Activate';
+                                $btnClass   = ($status === 'Active') ? 'sc-btn-suspend' : 'sc-btn-activate';
+                            ?>
+                        <tr>
+                            <td><?php echo htmlspecialchars($user['UserID']); ?></td>
+                            <td><?php echo htmlspecialchars($user['Name']); ?></td>
+                            <td><?php echo htmlspecialchars($user['Email']); ?></td>
+                            <td><?php echo htmlspecialchars(ucwords(str_replace('_', ' ', $user['Role']))); ?></td>
+                            <td><?php echo htmlspecialchars($status); ?></td>
+                            <td class="sc-table-actions">
+                                <a class="sc-btn-edit" href="/smartcycle/admin/edit_user.php?id=<?php echo $user['UserID']; ?>">Edit</a>
+                                <form method="POST" action="/smartcycle/admin/users.php">
+                                    <input type="hidden" name="action" value="<?php echo $nextAction; ?>">
+                                    <input type="hidden" name="user_id" value="<?php echo $user['UserID']; ?>">
+                                    <button type="submit" class="<?php echo $btnClass; ?>"><?php echo $btnLabel; ?></button>
+                                </form>
+                            </td>
+                        </tr>
+                    <?php endforeach; ?>
+                    <?php if (empty($users)): ?>
+                        <tr>
+                            <td colspan="5">No users found.</td>
+                        </tr>
+                    <?php endif; ?>
+                    </tbody>
+                </table>
+            </div>
             <div class="sc-create-btn-wrapper">
-                <a class="sc-btn-create" href="/smartcycle/admin/register.php">Create a new account</a>
+                <a class="sc-btn-create" href="../register.php">Create a new account</a>
             </div>
         </main>
         <?php include '../includes/footer.php'; ?>
