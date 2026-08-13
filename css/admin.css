@@ -575,9 +575,31 @@
 }
 .sc-analytics-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-areas:
+        "map map map"
+        "category trends kpis";
+    grid-template-rows: auto auto;
     gap: 1.25rem;
     margin-top: 1rem;
+}
+
+.sc-analytics-category {
+    grid-area: category;
+}
+
+.sc-analytics-trends {
+    grid-area: trends;
+}
+
+.sc-analytics-map {
+    grid-area: map;
+    display: flex;
+    flex-direction: column;
+}
+
+.sc-analytics-kpis {
+    grid-area: kpis;
 }
 
 .sc-analytics-panel {
@@ -607,24 +629,101 @@
     height: 100% !important;
 }
 
-#hubPerformanceMap {
-    position: relative;
-    width: 100%;
-    height: 320px;
-    border-radius: 8px;
+.sc-hub-performance-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.sc-hub-performance-card {
+    padding: 1.15rem;
+    border: 1px solid #dfe8e1;
+    border-radius: 9px;
+    background: #f9fbf9;
+}
+
+.sc-hub-performance-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.sc-hub-performance-header h3 {
+    margin: 0 0 0.3rem;
+    color: #1e4d2b;
+    font-size: 1rem;
+}
+
+.sc-hub-performance-header p {
+    margin: 0;
+    color: #6d756f;
+    font-size: 0.78rem;
+}
+
+.sc-hub-status {
+    padding: 0.25rem 0.55rem;
+    border-radius: 999px;
+    background: #e5f3e7;
+    color: #267236;
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+.sc-hub-performance-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.6rem;
+    margin: 1.25rem 0;
+}
+
+.sc-hub-performance-stats div {
+    padding: 0.65rem;
+    border-radius: 7px;
+    background: #fff;
+    text-align: center;
+}
+
+.sc-hub-performance-stats strong,
+.sc-hub-performance-stats span {
+    display: block;
+}
+
+.sc-hub-performance-stats strong {
+    color: #1e4d2b;
+    font-size: 0.95rem;
+}
+
+.sc-hub-performance-stats span {
+    margin-top: 0.2rem;
+    color: #777;
+    font-size: 0.68rem;
+}
+
+.sc-hub-progress-label {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.45rem;
+    color: #566159;
+    font-size: 0.76rem;
+}
+
+.sc-hub-progress {
+    height: 9px;
     overflow: hidden;
-    background-color: #eeeeee;
+    border-radius: 999px;
+    background: #e1e5e2;
 }
 
-.sc-hub-popup h3 {
-    margin: 0 0 8px;
-    color: #1b5e20;
-    font-size: 16px;
+.sc-hub-progress-fill {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
 }
 
-.sc-hub-popup p {
-    margin: 4px 0;
-}
+.sc-performance-high { background: #2e7d32; }
+.sc-performance-medium { background: #f9a825; }
+.sc-performance-low { background: #e64a3c; }
 
 .sc-kpi-grid {
     display: grid;
@@ -669,6 +768,16 @@
 
 @media (max-width: 768px) {
     .sc-analytics-grid {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "map"
+            "category"
+            "trends"
+            "kpis";
+        grid-template-rows: auto;
+    }
+
+    .sc-hub-performance-grid {
         grid-template-columns: 1fr;
     }
 
@@ -815,6 +924,29 @@
 
 .sc-profile-field {
     margin-bottom: 1rem;
+}
+
+.sc-profile-photo-section {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.sc-profile-photo-placeholder {
+    flex: 0 0 88px;
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+}
+
+.sc-profile-photo-placeholder {
+    display: grid;
+    place-items: center;
+    background: #1e4d2b;
+    color: #fff;
+    font-size: 2rem;
+    font-weight: 700;
 }
 
 .sc-profile-field label {

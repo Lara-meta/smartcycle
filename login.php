@@ -17,13 +17,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['email'] = $user['Email'];
         $_SESSION['role'] = $user['Role'];
         if ($user['Role'] === 'general_user') {
-            header("Location: ../general_user/dashboard.php");
+            header("Location: ../smartcycle/general_user/dashboard.php");
         } elseif ($user['Role'] === 'verifier') {
-            header("Location: ../verifier/dashboard.php");
+            header("Location: ../smartcycle/verifier/dashboard.php");
         } elseif ($user['Role'] === 'coordinator') {
-            header("Location: ../coordinator/dashboard.php");
+            header("Location: ../smartcycle/coordinator/dashboard.php");
         } elseif ($user['Role'] === 'admin') {
-            header("Location: ../admin/users.php");
+            header("Location: ../smartcycle/admin/users.php");
         }
         exit();
     } else {
@@ -39,7 +39,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartCycle - Login</title>
     <link rel="stylesheet" href="css/style.css"/>
-    <link rel="stylesheet" href="css/auth.css"/>
+    <link rel="stylesheet" href="css/auth-modern.css"/>
 </head>
 <body>
     

@@ -252,6 +252,7 @@ CREATE TABLE `user` (
   `Name` varchar(100) NOT NULL,
   `Email` varchar(100) NOT NULL,
   `Password` varchar(255) NOT NULL,
+  `ProfilePhoto` varchar(255) DEFAULT NULL,
   `Role` enum('general_user','verifier','coordinator','admin') NOT NULL,
   `CreatedAt` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8 COLLATE=utf8_general_ci;

@@ -130,6 +130,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <form method="POST" action="profile.php">
                         <input type="hidden" name="action" value="update_profile">
 
+                        <div class="sc-profile-photo-section">
+                            <div class="sc-profile-photo-placeholder">
+                                <?php echo htmlspecialchars(strtoupper(substr($user['Name'], 0, 1))); ?>
+                            </div>
+                            <div>
+                                <strong><?php echo htmlspecialchars($user['Name']); ?></strong>
+                                
+                            </div>
+                        </div>
+
                         <div class="sc-profile-field">
                             <label for="name">Name</label>
                             <input id="name" name="name" type="text" maxlength="100"

@@ -28,16 +28,32 @@ document.addEventListener('DOMContentLoaded', function () {
 
     const profileBtn = document.getElementById('sc-profile-btn');
     const profileDropdown = document.getElementById('sc-profile-dropdown');
+    const notificationBtn = document.getElementById('sc-notif-btn');
+    const notificationDropdown = document.getElementById('sc-notification-dropdown');
+
+    if (notificationBtn && notificationDropdown) {
+        notificationBtn.addEventListener('click', function (e) {
+            e.stopPropagation();
+            const isOpen = notificationDropdown.classList.toggle('sc-notification-open');
+            notificationBtn.setAttribute('aria-expanded', String(isOpen));
+            if (profileDropdown) profileDropdown.classList.remove('sc-dropdown-open');
+        });
+    }
 
     if (profileBtn && profileDropdown) {
         profileBtn.addEventListener('click', function (e) {
             e.stopPropagation();
             profileDropdown.classList.toggle('sc-dropdown-open');
+            if (notificationDropdown) notificationDropdown.classList.remove('sc-notification-open');
         });
 
         document.addEventListener('click', function (e) {
             if (!profileDropdown.contains(e.target) && e.target !== profileBtn) {
                 profileDropdown.classList.remove('sc-dropdown-open');
+            }
+            if (notificationDropdown && !notificationDropdown.contains(e.target) && e.target !== notificationBtn) {
+                notificationDropdown.classList.remove('sc-notification-open');
+                notificationBtn.setAttribute('aria-expanded', 'false');
             }
         });
     }

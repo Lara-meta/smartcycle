@@ -89,17 +89,7 @@ $hubData = $hubStmt->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartCycle – <?php echo $pageTitle; ?></title>
     <link rel="stylesheet" href="../css/style.css"/>
-    <link rel="stylesheet" href="../css/admin.css"/>
-    <link
-    rel="stylesheet"
-    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-    integrity="sha256-p4NxAoJBhIINfQ3ynZ8LkCFJt3ZB+JQ4TqQH2gW2R0kM="
-    crossorigin="">
-    <script
-    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
-    crossorigin="">
-    </script>
+    <link rel="stylesheet" href="../css/admin.css?v=<?php echo filemtime(__DIR__ . '/../css/admin.css'); ?>"/>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     
 
@@ -120,7 +110,7 @@ $hubData = $hubStmt->fetchAll(PDO::FETCH_ASSOC);
 
             <div class="sc-analytics-grid">
 
-                <div class="sc-analytics-panel">
+                <div class="sc-analytics-panel sc-analytics-category">
                     <h2>Recycling Totals By Category</h2>
                     <?php if (empty($categoryData)): ?>
                         <p class="sc-no-data">No verified recycling data yet.</p>
@@ -131,7 +121,7 @@ $hubData = $hubStmt->fetchAll(PDO::FETCH_ASSOC);
                     <?php endif; ?>
                 </div>
 
-                <div class="sc-analytics-panel">
+                <div class="sc-analytics-panel sc-analytics-trends">
                     <h2>Historical Trends</h2>
                     <?php if (empty($trendData)): ?>
                         <p class="sc-no-data">No trend data yet.</p>
@@ -142,17 +132,67 @@ $hubData = $hubStmt->fetchAll(PDO::FETCH_ASSOC);
                     <?php endif; ?>
                 </div>
 
-                <div class="sc-analytics-panel"> 
-                    <h2>Hub Performance Map</h2>
+                <div class="sc-analytics-panel sc-analytics-map">
+                    <h2>Hub Performance</h2>
 
                     <?php if (empty($hubData)): ?>
                         <p class="sc-no-data">No recycling hubs available.</p>
                     <?php else: ?>
-                        <div id="hubPerformanceMap"></div>
+                        <div class="sc-hub-performance-grid">
+                            <?php foreach ($hubData as $hub): ?>
+                                <?php
+                                $capacity = (float) $hub['Capacity'];
+                                $verifiedWeight = (float) $hub['VerifiedWeight'];
+                                $performance = $capacity > 0
+                                    ? min(($verifiedWeight / $capacity) * 100, 100)
+                                    : 0;
+                                $performanceClass = $performance >= 50
+                                    ? 'high'
+                                    : ($performance >= 25 ? 'medium' : 'low');
+                                ?>
+                                <article class="sc-hub-performance-card">
+                                    <div class="sc-hub-performance-header">
+                                        <div>
+                                            <h3><?php echo htmlspecialchars($hub['HubName']); ?></h3>
+                                            <p><?php echo htmlspecialchars($hub['Location']); ?></p>
+                                        </div>
+                                        <span class="sc-hub-status">
+                                            <?php echo htmlspecialchars($hub['Status']); ?>
+                                        </span>
+                                    </div>
+
+                                    <div class="sc-hub-performance-stats">
+                                        <div>
+                                            <strong><?php echo number_format($verifiedWeight, 1); ?> kg</strong>
+                                            <span>Verified weight</span>
+                                        </div>
+                                        <div>
+                                            <strong><?php echo (int) $hub['VerifiedActivities']; ?></strong>
+                                            <span>Activities</span>
+                                        </div>
+                                        <div>
+                                            <strong><?php echo number_format($capacity, 0); ?> kg</strong>
+                                            <span>Capacity</span>
+                                        </div>
+                                    </div>
+
+                                    <div class="sc-hub-progress-label">
+                                        <span>Capacity performance</span>
+                                        <strong><?php echo number_format($performance, 1); ?>%</strong>
+                                    </div>
+                                    <div class="sc-hub-progress" role="progressbar"
+                                         aria-valuenow="<?php echo round($performance, 1); ?>"
+                                         aria-valuemin="0" aria-valuemax="100">
+                                        <span class="sc-hub-progress-fill sc-performance-<?php echo $performanceClass; ?>"
+                                              style="width: <?php echo $performance; ?>%"></span>
+                                    </div>
+                                </article>
+                            <?php endforeach; ?>
+                        </div>
                     <?php endif; ?>
                 </div>
 
-                <div class="sc-analytics-panel">
+                <div class="sc-analytics-panel sc-analytics-kpis">
                     <h2>Key Performance Indicators</h2>
                     <div class="sc-kpi-grid">
                         <div class="sc-kpi-card">
@@ -221,6 +261,6 @@ $hubData = $hubStmt->fetchAll(PDO::FETCH_ASSOC);
 </script>
 
 <script src="../js/main.js"></script>
-<script src="../js/system_analytics_dashboard.js"></script>
+<script src="../js/system_analytics_dashboard.js?v=<?php echo filemtime(__DIR__ . '/../js/system_analytics_dashboard.js'); ?>"></script>
 </body>
 </html>
