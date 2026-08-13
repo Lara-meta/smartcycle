@@ -573,3 +573,305 @@
     font-size: 0.85rem;
     cursor: pointer;
 }
+.sc-analytics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-top: 1rem;
+}
+
+.sc-analytics-panel {
+    min-width: 0;
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 1.25rem;
+}
+
+.sc-analytics-panel h2 {
+    margin: 0 0 1rem 0;
+    font-size: 1rem;
+    color: #1e4d2b;
+    font-weight: bold;
+}
+
+.sc-chart-container {
+    position: relative;
+    width: 100%;
+    height: 320px;
+}
+
+.sc-chart-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+#hubPerformanceMap {
+    position: relative;
+    width: 100%;
+    height: 320px;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #eeeeee;
+}
+
+.sc-hub-popup h3 {
+    margin: 0 0 8px;
+    color: #1b5e20;
+    font-size: 16px;
+}
+
+.sc-hub-popup p {
+    margin: 4px 0;
+}
+
+.sc-kpi-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    height: 320px;
+}
+
+.sc-kpi-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f5f9f5;
+    border-radius: 8px;
+    padding: 1.25rem;
+    text-align: center;
+    border: 1px solid #e0e0e0;
+}
+
+.sc-kpi-number {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1e4d2b;
+}
+
+.sc-kpi-label {
+    font-size: 0.8rem;
+    color: #666;
+    margin-top: 0.25rem;
+}
+
+.sc-no-data {
+    color: #888;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 2rem 0;
+}
+
+
+
+@media (max-width: 768px) {
+    .sc-analytics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sc-kpi-grid {
+        grid-template-columns: 1fr 1fr;
+        height: 320px;
+    }
+}
+
+@media (max-width: 480px) {
+    .sc-kpi-grid {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, minmax(110px, auto));
+        height: auto;
+    }
+}
+
+
+.sc-settings-section {
+    background: #fff;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+.sc-settings-section h2 {
+    font-size: 16px;
+    margin-bottom: 16px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #eee;
+}
+.sc-settings-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+}
+.sc-toggle-switch {
+    position: relative;
+    display: inline-block;
+    width: 46px;
+    height: 24px;
+}
+.sc-toggle-switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+.sc-toggle-slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    border-radius: 24px;
+    transition: 0.2s;
+}
+.sc-toggle-slider:before {
+    position: absolute;
+    content: "";
+    height: 18px;
+    width: 18px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: 0.2s;
+}
+.sc-toggle-switch input:checked + .sc-toggle-slider {
+    background-color: #2e7d32;
+}
+.sc-toggle-switch input:checked + .sc-toggle-slider:before {
+    transform: translateX(22px);
+}
+.sc-settings-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+.sc-btn-save, .sc-btn-revert {
+    padding: 10px 20px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+}
+.sc-btn-save {
+    background: #2e7d32;
+    color: #fff;
+    border: none;
+}
+.sc-settings-row select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: #fff;
+    border: 1px solid #d0d0d0;
+    border-radius: 8px;
+    padding: 0 32px 0 14px;
+    font-size: 14px;
+    color: #333;
+    cursor: pointer;
+    height: 40px;
+    line-height: 40px;
+    width: 260px;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23555' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    background-size: 16px;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sc-settings-row select:hover {
+    border-color: #2e7d32;
+}
+
+.sc-settings-row select:focus {
+    outline: none;
+    border-color: #2e7d32;
+    box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.15);
+}
+
+.sc-settings-row select:disabled {
+    background-color: #f5f5f5;
+    cursor: not-allowed;
+}
+
+.sc-profile-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+}
+
+.sc-profile-panel {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 1.5rem;
+}
+
+.sc-profile-panel h2 {
+    margin: 0 0 1.25rem;
+    color: #1e4d2b;
+    font-size: 1.1rem;
+}
+
+.sc-profile-field {
+    margin-bottom: 1rem;
+}
+
+.sc-profile-field label {
+    display: block;
+    margin-bottom: 0.4rem;
+    color: #333;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.sc-profile-field input {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font: inherit;
+}
+
+.sc-profile-field input:focus {
+    border-color: #2d6e3e;
+    outline: 2px solid rgba(45, 110, 62, 0.15);
+}
+
+.sc-profile-message {
+    margin-bottom: 1rem;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+}
+
+.sc-profile-success {
+    background: #e8f5e9;
+    color: #1b5e20;
+}
+
+.sc-profile-error {
+    background: #ffebee;
+    color: #b71c1c;
+}
+
+.sc-profile-logout {
+    display: inline-block;
+    margin-top: 1.25rem;
+    padding: 0.65rem 1.2rem;
+    border: 1px solid #c0392b;
+    border-radius: 6px;
+    color: #c0392b;
+    text-decoration: none;
+}
+
+.sc-profile-logout:hover {
+    background: #c0392b;
+    color: #fff;
+}
+
+@media (max-width: 768px) {
+    .sc-profile-grid {
+        grid-template-columns: 1fr;
+    }
+}

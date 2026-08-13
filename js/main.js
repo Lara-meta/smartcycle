@@ -20,12 +20,11 @@ document.addEventListener('DOMContentLoaded', function () {
     if (hamburger) hamburger.addEventListener('click', toggleSidebar);
     if (overlay) overlay.addEventListener('click', closeSidebar);
 
-  
-    window.addEventListener('resize', function () {
-        if (window.innerWidth > 768) {
-            closeSidebar();
-        }
-    });
+    if (sidebar) {
+        sidebar.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', closeSidebar);
+        });
+    }
 
     const profileBtn = document.getElementById('sc-profile-btn');
     const profileDropdown = document.getElementById('sc-profile-dropdown');

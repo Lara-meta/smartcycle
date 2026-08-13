@@ -17,13 +17,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $_SESSION['email'] = $user['Email'];
         $_SESSION['role'] = $user['Role'];
         if ($user['Role'] === 'general_user') {
-            header("Location: general_user/dashboard.php");
+            header("Location: ../general_user/dashboard.php");
         } elseif ($user['Role'] === 'verifier') {
-            header("Location: verifier/dashboard.php");
+            header("Location: ../verifier/dashboard.php");
         } elseif ($user['Role'] === 'coordinator') {
-            header("Location: coordinator/dashboard.php");
+            header("Location: ../coordinator/dashboard.php");
         } elseif ($user['Role'] === 'admin') {
-            header("Location: admin/dashboard.php");
+            header("Location: ../admin/users.php");
         }
         exit();
     } else {
@@ -32,7 +32,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 ?>
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -44,21 +43,46 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </head>
 <body>
     
-    <div class="auth-container">
-        <div class="auth-card">
-            <h1>SmartCycle</h1>
-            <h2>Login</h2>
+    <main class="auth-container">
+        <section class="auth-shell">
+            <div class="auth-brand-panel">
+                <a class="auth-brand" href="index.php">
+                    <img src="smartcycle2_logoF.png" alt="SmartCycle logo">
+                    <span>Smart<span>Cycle</span></span>
+                </a>
+                <div class="auth-brand-content">
+                    <p class="auth-eyebrow">Campus sustainability</p>
+                    <h1>Small actions create a greener campus.</h1>
+                    <p>Track recycling, join campaigns, and see your environmental impact grow.</p>
+                </div>
+                <div class="auth-brand-decoration" aria-hidden="true"></div>
+            </div>
+
+            <div class="auth-card">
+                <div class="auth-card-header">
+                    <p class="auth-eyebrow">Welcome back</p>
+                    <h2>Sign in to SmartCycle</h2>
+                    <p>Enter your account details to continue.</p>
+                </div>
             <?php if (!empty($error)): ?>
-                <p class="error"><?php echo $error; ?></p>
+                <p class="auth-message error" role="alert"><?php echo htmlspecialchars($error); ?></p>
             <?php endif; ?>
-            <form method="POST" >
-                <div><input type="email" name="email" placeholder="Email" required></div><br>
-                <div><input type="password" name="password" placeholder="Password" required></div><br>
-                <div><button type="submit">Login</button></div>
-            </form>
-            <p>Don't have an account? <a href="register.php">Register here</a></p>
-        </div>
-    </div>
+                <form method="POST" class="auth-form">
+                    <div class="auth-field">
+                        <label for="email">Email address</label>
+                        <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+                    </div>
+                    <div class="auth-field">
+                        <label for="password">Password</label>
+                        <input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
+                    </div>
+                    <button type="submit">Sign in</button>
+                </form>
+                <p class="auth-switch">Don't have an account? <a href="register.php">Create one</a></p>
+                <a class="auth-home-link" href="index.php">&larr; Back to home</a>
+            </div>
+        </section>
+    </main>
     
 </body>
 </html>

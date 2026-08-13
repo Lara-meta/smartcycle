@@ -22,13 +22,13 @@
             <p class="sc-dropdown-role"><?php echo ucwords(str_replace('_', ' ', $role)); ?></p>
             <hr>
             <?php if ($role === 'general_user'): ?>
-                <a href="/smartcycle/general_user/profile.php" class="sc-dropdown-link">Profile</a>
+                <a href="../general_user/profile.php" class="sc-dropdown-link">Profile</a>
             <?php elseif ($role === 'verifier'): ?>
-                <a href="/smartcycle/verifier/profile.php" class="sc-dropdown-link">Profile</a>
+                <a href="../verifier/profile.php" class="sc-dropdown-link">Profile</a>
             <?php elseif ($role === 'coordinator'): ?>
-                <a href="/smartcycle/coordinator/profile.php" class="sc-dropdown-link">Profile</a>
+                <a href="../coordinator/profile.php" class="sc-dropdown-link">Profile</a>
             <?php elseif ($role === 'admin'): ?>
-                <a href="/smartcycle/admin/profile.php" class="sc-dropdown-link">Profile</a>
+                <a href="../admin/profile.php" class="sc-dropdown-link">Profile</a>
             <?php endif; ?>
             <a href="../logout.php" class="sc-dropdown-logout">Logout</a>
         </div>

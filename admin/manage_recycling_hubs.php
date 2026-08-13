@@ -8,7 +8,7 @@
         $newStatus = $_POST['action'] === 'deactivate' ? 'Inactive' : 'Active';
         $stmt = $conn->prepare("UPDATE recycling_hub SET Status = ? WHERE HubID = ?");
         $stmt->execute([$newStatus, $_POST['hub_id']]);
-        header("Location: ../admin/manage_hubs.php");
+        header("Location: ../admin/manage_recycling_hubs.php");
         exit();
     }    
 $search = $_GET['search'] ?? '';
@@ -127,59 +127,12 @@ $hubs = $stmt->fetchAll();
             </div>
 
         </main>
+
+        <?php include '../includes/footer.php'; ?>
     </div>
 </div>
 
-<?php include '../includes/footer.php'; ?>
-<script>
-    const map = L.map('sc-map').setView([3.0190, 101.5872], 17);
-
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        attribution: '© OpenStreetMap contributors',
-        maxZoom: 19
-    }).addTo(map);
-
-    let markers = [];
-
-    function addMarkers(hubs) {
-        markers.forEach(function(marker) {
-            map.removeLayer(marker);
-        });
-        markers = [];
-
-        hubs.forEach(function(hub) {
-            if (!hub.Latitude || !hub.Longitude) return;
-
-            const marker = L.marker([hub.Latitude, hub.Longitude]);
-
-            marker.bindPopup(
-                '<strong>' + hub.HubName + '</strong><br>' +
-                'Location: ' + hub.Location + '<br>' +
-                'Materials: ' + hub.Materials + '<br>' +
-                'Capacity: ' + hub.Capacity + ' kg<br>' +
-                'Status: ' + hub.Status
-            );
-
-            marker.addTo(map);
-            markers.push(marker);
-        });
-    }
-
-    addMarkers(hubData);
-
-    document.getElementById('material-filter').addEventListener('change', function() {
-        const selectedMaterial = this.value;
-        if (selectedMaterial === '') {
-            addMarkers(hubData);
-        } else {
-            const filtered = hubData.filter(function(hub) {
-                return hub.Materials === selectedMaterial;
-            });
-            addMarkers(filtered);
-        }
-    });
-</script>
-
 <script src="../js/main.js"></script>
+<script src="../js/manage_recycling_hubs.js"></script>
 </body>
 </html>
