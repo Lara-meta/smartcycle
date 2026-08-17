@@ -38,51 +38,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartCycle - Login</title>
-    <link rel="stylesheet" href="css/style.css"/>
-    <link rel="stylesheet" href="css/auth-modern.css"/>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    
+<body class="auth-page">
     <main class="auth-container">
-        <section class="auth-shell">
-            <div class="auth-brand-panel">
-                <a class="auth-brand" href="index.php">
-                    <img src="smartcycle2_logoF.png" alt="SmartCycle logo">
-                    <span>Smart<span>Cycle</span></span>
-                </a>
-                <div class="auth-brand-content">
-                    <p class="auth-eyebrow">Campus sustainability</p>
-                    <h1>Small actions create a greener campus.</h1>
-                    <p>Track recycling, join campaigns, and see your environmental impact grow.</p>
-                </div>
-                <div class="auth-brand-decoration" aria-hidden="true"></div>
-            </div>
+        <section class="auth-card">
+            <a class="auth-logo" href="index.php">
+                <img src="smartcycle2_logoF.png" alt="SmartCycle logo">
+                <span>SmartCycle</span>
+            </a>
+            <h1>Login</h1>
+            <p class="auth-intro">Enter your email and password to continue.</p>
 
-            <div class="auth-card">
-                <div class="auth-card-header">
-                    <p class="auth-eyebrow">Welcome back</p>
-                    <h2>Sign in to SmartCycle</h2>
-                    <p>Enter your account details to continue.</p>
-                </div>
             <?php if (!empty($error)): ?>
                 <p class="auth-message error" role="alert"><?php echo htmlspecialchars($error); ?></p>
             <?php endif; ?>
-                <form method="POST" class="auth-form">
-                    <div class="auth-field">
-                        <label for="email">Email address</label>
-                        <input id="email" type="email" name="email" placeholder="you@example.com" autocomplete="email" required>
-                    </div>
-                    <div class="auth-field">
-                        <label for="password">Password</label>
-                        <input id="password" type="password" name="password" placeholder="Enter your password" autocomplete="current-password" required>
-                    </div>
-                    <button type="submit">Sign in</button>
-                </form>
-                <p class="auth-switch">Don't have an account? <a href="register.php">Create one</a></p>
-                <a class="auth-home-link" href="index.php">&larr; Back to home</a>
-            </div>
+
+            <form method="POST" class="auth-form">
+                <label for="email">Email</label>
+                <input id="email" type="email" name="email" autocomplete="email" required>
+
+                <label for="password">Password</label>
+                <input id="password" type="password" name="password" autocomplete="current-password" required>
+
+                <button type="submit">Login</button>
+            </form>
+
+            <p class="auth-switch">No account? <a href="register.php">Register here</a></p>
+            <a class="auth-back" href="index.php">Back to home</a>
         </section>
     </main>
-    
 </body>
 </html>
