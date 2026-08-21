@@ -57,7 +57,7 @@
             'Glass'     => '🍾',
             'E-waste'   => '🔌',
         ];
-        return $icons[$name] ?? '📦'; // fallback for any future category
+        return $icons[$name] ?? '📦';
     }
 
 ?>

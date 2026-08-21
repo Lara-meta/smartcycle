@@ -133,6 +133,6 @@ $hubs = $stmt->fetchAll();
 </div>
 
 <script src="../js/main.js"></script>
-<script src="../js/manage_recycling_hubs.js"></script>
+<script src="../js/admin.js"></script>
 </body>
 </html>

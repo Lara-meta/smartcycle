@@ -1,11 +1,18 @@
 <?php
     session_status() === PHP_SESSION_NONE ? session_start() : null;
 
-    $role = $_SESSION["role"] ?? ''; // null coalescing operator
+    $role = $_SESSION["role"] ?? '';
     $name = $_SESSION["name"] ?? 'User';
-    $pageTitle = $_SESSION["page_title"] ?? 'Dashboard';
+    $roleTitles = [
+        'general_user' => 'General User',
+        'verifier' => 'Verifier',
+        'coordinator' => 'Coordinator',
+        'admin' => 'Admin',
+    ];
+    $pageTitle = $roleTitles[$role] ?? 'Dashboard';
 
     $scHeaderNotifications = [];
+    $scHeaderNotificationBadgeCount = 0;
     if (isset($_SESSION['user_id'])) {
         require_once __DIR__ . '/db.php';
 
@@ -36,10 +43,11 @@
                 "SELECT COUNT(*) FROM recycling_activity WHERE Status = 'pending'"
             )->fetchColumn();
             if ($scHeaderPendingActivityCount > 0) {
+                $scHeaderNotificationBadgeCount = $scHeaderPendingActivityCount;
                 $scHeaderNotifications[] = [
                     'title' => 'Activities need verification',
                     'message' => $scHeaderPendingActivityCount . ' recycling activity record(s) are pending.',
-                    'link' => '../verifier/pending_queue.php',
+                    'link' => '../verifier/verify_pending_queue.php',
                 ];
             }
         } elseif ($role === 'coordinator') {
@@ -50,7 +58,7 @@
                 $scHeaderNotifications[] = [
                     'title' => 'Active campaigns',
                     'message' => $scHeaderActiveCampaignCount . ' campaign(s) are currently active.',
-                    'link' => '../coordinator/manage_campaign.php',
+                    'link' => '../coordinator/manage_campaigns.php',
                 ];
             }
         } elseif ($role === 'general_user') {
@@ -71,6 +79,10 @@
             }
         }
     }
+
+    if ($scHeaderNotificationBadgeCount === 0) {
+        $scHeaderNotificationBadgeCount = count($scHeaderNotifications);
+    }
 ?>
 
 <header class="sc-topbar">
@@ -81,13 +93,13 @@
     </div>
     <div class="sc-topbar-right">
         <div class="sc-notification-wrapper">
-            <button class="sc-notif-btn" id="sc-notif-btn" aria-label="Notifications" aria-expanded="false">
+            <button type="button" class="sc-notif-btn" id="sc-notif-btn" aria-label="Notifications" aria-expanded="false" aria-controls="sc-notification-dropdown">
                 &#128276;
-                <?php if (count($scHeaderNotifications) > 0): ?>
-                    <span class="sc-notification-badge"><?php echo count($scHeaderNotifications); ?></span>
+                <?php if ($scHeaderNotificationBadgeCount > 0): ?>
+                    <span class="sc-notification-badge"><?php echo $scHeaderNotificationBadgeCount; ?></span>
                 <?php endif; ?>
             </button>
-            <div class="sc-notification-dropdown" id="sc-notification-dropdown">
+            <div class="sc-notification-dropdown" id="sc-notification-dropdown" role="dialog" aria-label="Notifications">
                 <div class="sc-notification-header">
                     <strong>Notifications</strong>
                     <span><?php echo count($scHeaderNotifications); ?> new</span>
@@ -120,7 +132,7 @@
             <?php if ($role === 'general_user'): ?>
                 <a href="../general_user/profile.php" class="sc-dropdown-link">Profile</a>
             <?php elseif ($role === 'verifier'): ?>
-                <a href="../verifier/profile.php" class="sc-dropdown-link">Profile</a>
+                <a href="../verifier/verifier_profile_settings.php" class="sc-dropdown-link">Profile</a>
             <?php elseif ($role === 'coordinator'): ?>
                 <a href="../coordinator/profile.php" class="sc-dropdown-link">Profile</a>
             <?php elseif ($role === 'admin'): ?>

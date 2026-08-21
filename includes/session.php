@@ -4,14 +4,14 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 if (!isset($_SESSION['user_id'])) {
-    header("Location: /smartcycle/login.php");
+    header("Location: ../login.php");
     exit();
 }
 
 
 function requireRole($requiredRole) {
     if ($_SESSION['role'] !== $requiredRole) {
-        header("Location: /smartcycle/login.php");
+        header("Location: ../login.php");
         exit();
     }
 }

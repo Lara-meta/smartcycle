@@ -176,7 +176,7 @@
     box-shadow: 0 6px 16px rgba(27, 94, 32, 0.45);
 }
 
-/* material-category */
+
 
 .sc-category-list {
     display: flex;
@@ -357,7 +357,7 @@
     color: #c62828;
 }
 
-/*recycling_hub */
+
 
 .sc-search-bar {
     display: flex;
@@ -536,7 +536,7 @@
     background-color: #2d6e3e;
 }
 
-/* map */
+
 
 #sc-map {
     height: 350px;
@@ -957,7 +957,8 @@
     font-weight: 600;
 }
 
-.sc-profile-field input {
+.sc-profile-field input,
+.sc-profile-field textarea {
     box-sizing: border-box;
     width: 100%;
     padding: 0.7rem 0.8rem;
@@ -966,7 +967,8 @@
     font: inherit;
 }
 
-.sc-profile-field input:focus {
+.sc-profile-field input:focus,
+.sc-profile-field textarea:focus {
     border-color: #2d6e3e;
     outline: 2px solid rgba(45, 110, 62, 0.15);
 }

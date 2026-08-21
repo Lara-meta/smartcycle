@@ -19,7 +19,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($user['Role'] === 'general_user') {
             header("Location: ../smartcycle/general_user/dashboard.php");
         } elseif ($user['Role'] === 'verifier') {
-            header("Location: ../smartcycle/verifier/dashboard.php");
+            header("Location: ../smartcycle/verifier/verify_pending_queue.php");
         } elseif ($user['Role'] === 'coordinator') {
             header("Location: ../smartcycle/coordinator/dashboard.php");
         } elseif ($user['Role'] === 'admin') {

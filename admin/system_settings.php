@@ -4,7 +4,7 @@ $pageTitle = "System Settings";
 require_once '../includes/session.php';
 requireRole('admin');
 
-$settingsFile = '../config/system_settings.json';
+$settingsFile = '../admin/systemsettings_data.php';
 
 $defaults = [
     'timezone' => 'GMT+8',
@@ -21,7 +21,7 @@ $defaults = [
 ];
 
 if (file_exists($settingsFile)) {
-    $settings = json_decode(file_get_contents($settingsFile), true);
+    $settings = include $settingsFile;
 } else {
     $settings = $defaults;
 }
@@ -40,14 +40,20 @@ if (isset($_POST['action']) && $_POST['action'] === 'save_settings') {
         'maintenance_mode' => isset($_POST['maintenance_mode']),
         'guest_access' => isset($_POST['guest_access']),
     ];
-    file_put_contents($settingsFile, json_encode($settings, JSON_PRETTY_PRINT));
-    header("Location: ../admin/system_settings.php");
-    exit();
+    file_put_contents(
+        $settingsFile,
+        "<?php\nreturn " . var_export($settings, true) . ";\n" 
+    );
+    header("Location: ../admin/system_settings.php"); 
+    exit(); 
 }
 
 if (isset($_POST['action']) && $_POST['action'] === 'revert_defaults') {
     $settings = $defaults;
-    file_put_contents($settingsFile, json_encode($settings, JSON_PRETTY_PRINT));
+    file_put_contents(
+        $settingsFile,
+        "<?php\nreturn " . var_export($settings, true) . ";\n"
+    );
     header("Location: ../admin/system_settings.php");
     exit();
 }
@@ -124,7 +130,7 @@ function getLanguageList() {
                     <div class="sc-settings-row">
                         <label>Timezone</label>
                         <select name="timezone">
-                            <option value="GMT+8" <?php echo $settings['timezone']==='GMT+8'?'selected':''; ?>>GMT+8</option>
+                            <option value="GMT+8" <?php echo $settings['timezone']==='GMT+8'?'selected':''; ?>>GMT+8</option> 
                             <option value="GMT+0" <?php echo $settings['timezone']==='GMT+0'?'selected':''; ?>>GMT+0</option>
                         </select>
                     </div>
@@ -132,7 +138,7 @@ function getLanguageList() {
                     <div class="sc-settings-row">
                         <label>Appearance</label>
                         <select name="appearance">
-                            <option value="light" <?php echo $settings['appearance']==='light'?'selected':''; ?>>Light</option>
+                            <option value="light" <?php echo $settings['appearance']==='light'?'selected':''; ?>>Light</option> 
                             <option value="dark" <?php echo $settings['appearance']==='dark'?'selected':''; ?>>Dark</option>
                         </select>
                     </div>
@@ -199,7 +205,7 @@ function getLanguageList() {
             </form>
 
             <form method="POST" action="../admin/system_settings.php"
-                  onsubmit="return confirm('Revert all settings to defaults?');" style="display:inline;">
+                  onsubmit="return confirm('Revert all settings to defaults?');" style="display:inline;"> 
                 <input type="hidden" name="action" value="revert_defaults">
                 <button type="submit" class="sc-btn-revert">Revert Defaults</button>
             </form>
@@ -208,6 +214,6 @@ function getLanguageList() {
     </div>
 </div>
 <script src="../js/main.js"></script>
-<script src="../js/system_settings.js"></script>
+<script src="../js/admin.js"></script>
 </body>
 </html>

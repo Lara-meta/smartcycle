@@ -404,7 +404,7 @@ html, body  {
     text-align: center;
 }
 
-/* Public pages */
+
 .public-page,
 .auth-page {
     margin: 0;
@@ -595,7 +595,7 @@ html, body  {
     font-size: 0.8rem;
 }
 
-/* Login and registration */
+
 .auth-container {
     display: grid;
     min-height: 100vh;

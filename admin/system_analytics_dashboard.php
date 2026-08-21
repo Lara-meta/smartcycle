@@ -261,6 +261,6 @@ $hubData = $hubStmt->fetchAll(PDO::FETCH_ASSOC);
 </script>
 
 <script src="../js/main.js"></script>
-<script src="../js/system_analytics_dashboard.js?v=<?php echo filemtime(__DIR__ . '/../js/system_analytics_dashboard.js'); ?>"></script>
+<script src="../js/admin.js?v=<?php echo filemtime(__DIR__ . '/../js/admin.js'); ?>"></script>
 </body>
 </html>
