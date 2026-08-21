@@ -266,7 +266,6 @@
 .sc-table-scroll {
     width: 100%;
     overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
 }
 .sc-section-label {
     background-color: #d0d0d0;
@@ -868,9 +867,9 @@
     border: none;
 }
 .sc-settings-row select {
-    appearance: none;
-    -webkit-appearance: none;
     -moz-appearance: none;
+    -webkit-appearance: none;
+    appearance: none;
     background: #fff;
     border: 1px solid #d0d0d0;
     border-radius: 8px;

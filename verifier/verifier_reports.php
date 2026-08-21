@@ -74,7 +74,7 @@ $recentStmt = $conn->query(
 );
 $recentVerified = $recentStmt->fetchAll(PDO::FETCH_ASSOC);
 
-function h($value) {
+function h(mixed $value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 ?>

@@ -97,7 +97,7 @@ foreach ($queue as $row) {
 $totalPendingCount = count($queue);
 $totalPendingWeight = array_sum(array_column($queue, 'weight'));
 
-function h($value) {
+function h(mixed $value): string {
     return htmlspecialchars((string) $value, ENT_QUOTES, 'UTF-8');
 }
 ?>

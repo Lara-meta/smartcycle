@@ -47,7 +47,7 @@ $totalPendingCount  = count($queue);
 $totalPendingWeight = array_sum(array_column($queue, 'est_weight'));
 $urgentCount       = count(array_filter($queue, fn($i) => $i['status'] === 'Urgent'));
 
-function h($value) {
+function h(mixed $value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 ?>
