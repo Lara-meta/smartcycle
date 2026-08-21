@@ -4,6 +4,8 @@ require_once '../includes/session.php';
 requireRole('verifier');
 require_once '../includes/db.php';
 
+$pageTitle = 'Activity Verification';
+
 $successMsg = '';
 $errorMsg = '';
 $activityId = filter_input(INPUT_GET, 'activity', FILTER_VALIDATE_INT);
@@ -13,25 +15,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $activityId = filter_input(INPUT_POST, 'activity_id', FILTER_VALIDATE_INT);
     $weight = filter_input(INPUT_POST, 'est_weight', FILTER_VALIDATE_FLOAT);
     $notes = trim($_POST['notes'] ?? '');
-    $approval = $_POST['approval_status'] ?? 'Pending';
 
     if (!$activityId || $weight === false || $weight <= 0) {
         $errorMsg = 'Select an activity and enter a valid weight.';
-    } elseif ($action === 'confirm' && in_array($approval, ['Approve', 'Reject', 'Pending'], true)) {
-        $status = [
-            'Approve' => 'verified',
-            'Reject' => 'rejected',
-            'Pending' => 'pending',
-        ][$approval];
-        $verifiedBy = $status === 'pending' ? null : (int) $_SESSION['user_id'];
-        $verifiedDate = $status === 'pending' ? null : date('Y-m-d');
+    } elseif ($action === 'confirm') {
         $updateStmt = $conn->prepare(
             'UPDATE recycling_activity
-             SET Weight = ?, Description = ?, Status = ?, VerifiedBy = ?, VerifiedDate = ?
-             WHERE ActivityID = ?'
+             SET Weight = ?, Description = ?, Status = \'verified\', VerifiedBy = ?, VerifiedDate = CURDATE()
+             WHERE ActivityID = ? AND LOWER(Status) = \'pending\''
         );
-        $updateStmt->execute([$weight, $notes, $status, $verifiedBy, $verifiedDate, $activityId]);
-        $successMsg = 'Verification updated successfully.';
+        $updateStmt->execute([$weight, $notes, (int) $_SESSION['user_id'], $activityId]);
+        header('Location: verify_pending_queue.php?verified=1');
+        exit();
     } elseif ($action === 'flag') {
         $updateStmt = $conn->prepare(
             "UPDATE recycling_activity
@@ -39,7 +34,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
              WHERE ActivityID = ?"
         );
         $updateStmt->execute([$weight, $notes, (int) $_SESSION['user_id'], $activityId]);
-        $errorMsg = 'Activity rejected and flagged for review.';
+        header('Location: verify_pending_queue.php?flagged=1');
+        exit();
     }
 }
 
@@ -76,7 +72,7 @@ function h(mixed $value): string {
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verifier Settings</title>
+    <title>Activity Verification - SmartCycle</title>
     
     <link rel="stylesheet" href="../css/style.css">
     <link rel="stylesheet" href="../css/verifier-activity.css?v=<?php echo filemtime(__DIR__ . '/../css/verifier-activity.css'); ?>">
@@ -100,6 +96,7 @@ function h(mixed $value): string {
                     <?php if (!$verificationData): ?>
                         <section class="verification-form-panel">
                             <div class="alert-success">No recycling activity is available for verification.</div>
+                            <a href="verify_pending_queue.php" class="verifier-link-button">Back to Pending Queue</a>
                         </section>
                     <?php else: ?>
 
@@ -152,11 +149,7 @@ function h(mixed $value): string {
                                     <label for="approvalStatus">
                                         <i class="fa-solid fa-clipboard-check"></i> Approval Status
                                     </label>
-                                    <select id="approvalStatus" name="approval_status" class="sc-select">
-                                        <option value="Approve" <?= $verificationData['approval_status'] === 'Approve' ? 'selected' : '' ?>>Approve</option>
-                                        <option value="Reject" <?= $verificationData['approval_status'] === 'Reject' ? 'selected' : '' ?>>Reject</option>
-                                        <option value="Pending" <?= $verificationData['approval_status'] === 'Pending' ? 'selected' : '' ?>>Pending Review</option>
-                                    </select>
+                                    <input type="text" id="approvalStatus" class="sc-input" value="Verified after confirmation" disabled>
                                 </div>
                             </div>
 
@@ -175,6 +168,10 @@ function h(mixed $value): string {
                                     <i class="fa-solid fa-flag"></i> Flag Issue
                                 </button>
                             </div>
+
+                            <a href="verify_pending_queue.php" class="verifier-back-link">
+                                <i class="fa-solid fa-arrow-left"></i> Back to Pending Queue
+                            </a>
 
                         </form>
 

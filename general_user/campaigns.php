@@ -11,14 +11,21 @@ $success = '';
 $errors = [];
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['join_campaign'])) {
-    $campaignId = $_POST['campaign_id'] ?? '';
+    $campaignId = filter_input(INPUT_POST, 'campaign_id', FILTER_VALIDATE_INT);
 
-    $check = $conn->prepare("SELECT * FROM campaign_participation WHERE CampaignID = ? AND UserID = ?");
-    $check->execute([$campaignId, $userId]);
+    $campaignCheck = $conn->prepare("SELECT CampaignID FROM campaign WHERE CampaignID = ? AND Status = 'active'");
+    $campaignCheck->execute([$campaignId]);
 
-    if ($check->fetch()) {
-        $errors[] = 'You have already joined this campaign.';
+    if (!$campaignId || !$campaignCheck->fetchColumn()) {
+        $errors[] = 'This campaign is not available.';
     } else {
+        $check = $conn->prepare("SELECT 1 FROM campaign_participation WHERE CampaignID = ? AND UserID = ?");
+        $check->execute([$campaignId, $userId]);
+    }
+
+    if (!$errors && $check->fetchColumn()) {
+        $errors[] = 'You have already joined this campaign.';
+    } elseif (!$errors) {
         $stmt = $conn->prepare("INSERT INTO campaign_participation (CampaignID, UserID, DateJoined) VALUES (?, ?, CURDATE())");
         $stmt->execute([$campaignId, $userId]);
         $success = 'You have joined the campaign!';

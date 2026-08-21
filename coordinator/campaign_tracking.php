@@ -16,9 +16,11 @@ if (!$campaign) {
 
 $progressStmt = $conn->prepare("SELECT IFNULL(SUM(r.Weight), 0) AS current_weight
                                 FROM campaign_participation cp
-                                LEFT JOIN recycling_activity r ON cp.UserID = r.UserID AND r.Status = 'verified'
+                                LEFT JOIN recycling_activity r ON cp.UserID = r.UserID
+                                     AND r.Status = 'verified'
+                                     AND r.DateLogged BETWEEN ? AND ?
                                 WHERE cp.CampaignID = ?");
-$progressStmt->execute([$campaignID]);
+$progressStmt->execute([$campaign['StartDate'], $campaign['EndDate'], $campaignID]);
 $currentWeight = $progressStmt->fetch(PDO::FETCH_ASSOC)['current_weight'] ?? 0;
 $progressPercent = ($campaign['TargetWeight'] > 0) ? min(100, round(($currentWeight / $campaign['TargetWeight']) * 100, 1)) : 0;
 
@@ -26,12 +28,14 @@ $progressPercent = ($campaign['TargetWeight'] > 0) ? min(100, round(($currentWei
 $leaderboardStmt = $conn->prepare("SELECT u.Name, SUM(r.Weight) AS total_recycled
                                    FROM campaign_participation cp
                                    JOIN user u ON cp.UserID = u.UserID
-                                   JOIN recycling_activity r ON cp.UserID = r.UserID AND r.Status = 'verified'
+                                   JOIN recycling_activity r ON cp.UserID = r.UserID
+                                        AND r.Status = 'verified'
+                                        AND r.DateLogged BETWEEN ? AND ?
                                    WHERE cp.CampaignID = ?
                                    GROUP BY cp.UserID
                                    ORDER BY total_recycled DESC
                                    LIMIT 5");
-$leaderboardStmt->execute([$campaignID]);
+$leaderboardStmt->execute([$campaign['StartDate'], $campaign['EndDate'], $campaignID]);
 $leaderboard = $leaderboardStmt->fetchAll(PDO::FETCH_ASSOC);
 
 
@@ -41,9 +45,10 @@ $logStmt = $conn->prepare("SELECT u.Name, m.CategoryName, r.Weight, r.Status, r.
                            JOIN user u ON r.UserID = u.UserID
                            JOIN material_category m ON r.CategoryID = m.CategoryID
                            WHERE cp.CampaignID = ?
+                             AND r.DateLogged BETWEEN ? AND ?
                            ORDER BY r.DateLogged DESC
                            LIMIT 10");
-$logStmt->execute([$campaignID]);
+$logStmt->execute([$campaignID, $campaign['StartDate'], $campaign['EndDate']]);
 $dropOffLog = $logStmt->fetchAll(PDO::FETCH_ASSOC);
 ?>
 
@@ -147,7 +152,7 @@ $dropOffLog = $logStmt->fetchAll(PDO::FETCH_ASSOC);
                 <?php endif; ?>
             </div>
 
-            <a href="impact_summary.php" class="sc-btn sc-btn-primary" style="display: block; text-align: center; margin-top: 1rem;">
+            <a href="impact_summary.php" class="sc-btn sc-btn-primary sc-block-action">
                 View Impact Summary Report →
             </a>
         </div>

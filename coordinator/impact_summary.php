@@ -33,7 +33,9 @@ $campaignsQuery = "SELECT c.CampaignID, c.Title, c.Description, c.StartDate, c.E
                            IFNULL(SUM(r.Weight), 0) AS current_weight
                     FROM campaign c
                     LEFT JOIN campaign_participation cp ON c.CampaignID = cp.CampaignID
-                    LEFT JOIN recycling_activity r ON cp.UserID = r.UserID AND r.Status = 'verified'
+                    LEFT JOIN recycling_activity r ON cp.UserID = r.UserID
+                         AND r.Status = 'verified'
+                         AND r.DateLogged BETWEEN c.StartDate AND c.EndDate
                     WHERE c.Status = 'active'
                     GROUP BY c.CampaignID
                     ORDER BY c.EndDate ASC";
@@ -58,7 +60,7 @@ $activeCampaigns = $conn->query($campaignsQuery)->fetchAll(PDO::FETCH_ASSOC);
 <div class="sc-container">
     <div class="sc-page-header">
         <div>
-            <div class="sc-page-title">Campus Sustainability Impact Summary</div>
+            <div class="sc-page-title">Impact Summary</div>
             <div class="sc-subtitle">Published by <?php echo htmlspecialchars($_SESSION['name']); ?> | Sustainability Coordinator</div>
         </div>
         <a href="create_campaign.php" class="sc-btn sc-btn-primary">+ Create New Campaign</a>
@@ -156,16 +158,13 @@ $activeCampaigns = $conn->query($campaignsQuery)->fetchAll(PDO::FETCH_ASSOC);
                                 <span><?php echo number_format($c['current_weight'], 1); ?> / <?php echo number_format($c['TargetWeight'], 1); ?> kg</span>
                                 <span><?php echo $pct; ?>%</span>
                             </div>
-                            <a href="campaign_tracking.php?id=<?php echo $c['CampaignID']; ?>" class="sc-btn sc-btn-action" style="display: block; text-align: center; margin-top: 0.8rem;">
-                                View Tracking →
+                            <a href="campaign_tracking.php?id=<?php echo $c['CampaignID']; ?>" class="sc-btn sc-btn-secondary sc-block-action">
+                                View Tracking
                             </a>
                         </div>
                     <?php endforeach; ?>
                 <?php endif; ?>
 
-                <a href="create_campaign.php" class="sc-btn sc-btn-primary" style="display: block; text-align: center; margin-top: 0.5rem;">
-                    + Start New Campaign
-                </a>
             </div>
 
         </div>

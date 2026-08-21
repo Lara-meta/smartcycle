@@ -46,7 +46,7 @@
             }
         }
 
-        header("Location: /smartcycle/admin/users.php");
+        header('Location: users.php');
         exit();
     }
 ?>
@@ -57,7 +57,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $pageTitle; ?></title>
     <link rel="stylesheet" href="../css/style.css"/>
-    <link rel="stylesheet" href="../css/admin.css"/>
+    <link rel="stylesheet" href="../css/adminn.css"/>
 </head>
 <body>
     <div class="sc-layout">
@@ -104,8 +104,8 @@
                             <td><?php echo htmlspecialchars(ucwords(str_replace('_', ' ', $user['Role']))); ?></td>
                             <td><?php echo htmlspecialchars($status); ?></td>
                             <td class="sc-table-actions">
-                                <a class="sc-btn-edit" href="/smartcycle/admin/edit_user.php?id=<?php echo $user['UserID']; ?>">Edit</a>
-                                <form method="POST" action="/smartcycle/admin/users.php">
+                                <a class="sc-btn-edit" href="edit_user.php?id=<?php echo (int) $user['UserID']; ?>">Edit</a>
+                                <form method="POST" action="users.php">
                                     <input type="hidden" name="action" value="<?php echo $nextAction; ?>">
                                     <input type="hidden" name="user_id" value="<?php echo $user['UserID']; ?>">
                                     <button type="submit" class="<?php echo $btnClass; ?>"><?php echo $btnLabel; ?></button>
@@ -122,7 +122,7 @@
                 </table>
             </div>
             <div class="sc-create-btn-wrapper">
-                <a class="sc-btn-create" href="../register.php">Create a new account</a>
+                <a class="sc-btn-create" href="create_user.php">Create a new user</a>
             </div>
         </main>
         <?php include '../includes/footer.php'; ?>

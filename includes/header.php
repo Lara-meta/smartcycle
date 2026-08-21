@@ -17,20 +17,10 @@
         require_once __DIR__ . '/db.php';
 
         if ($role === 'admin') {
-            $scHeaderPendingTutorialCount = (int) $conn->query(
-                "SELECT COUNT(*) FROM upcycling_tutorial WHERE Status = 'Pending'"
-            )->fetchColumn();
             $scHeaderSuspendedUserCount = (int) $conn->query(
                 "SELECT COUNT(*) FROM user WHERE Status = 'Suspended'"
             )->fetchColumn();
 
-            if ($scHeaderPendingTutorialCount > 0) {
-                $scHeaderNotifications[] = [
-                    'title' => 'Tutorials need review',
-                    'message' => $scHeaderPendingTutorialCount . ' tutorial(s) are waiting for moderation.',
-                    'link' => '../admin/moderate_tutorials.php',
-                ];
-            }
             if ($scHeaderSuspendedUserCount > 0) {
                 $scHeaderNotifications[] = [
                     'title' => 'Suspended users',
@@ -54,11 +44,21 @@
             $scHeaderActiveCampaignCount = (int) $conn->query(
                 "SELECT COUNT(*) FROM campaign WHERE Status = 'active'"
             )->fetchColumn();
+            $scHeaderPendingTutorialCount = (int) $conn->query(
+                "SELECT COUNT(*) FROM upcycling_tutorial WHERE Status = 'Pending'"
+            )->fetchColumn();
             if ($scHeaderActiveCampaignCount > 0) {
                 $scHeaderNotifications[] = [
                     'title' => 'Active campaigns',
                     'message' => $scHeaderActiveCampaignCount . ' campaign(s) are currently active.',
                     'link' => '../coordinator/manage_campaigns.php',
+                ];
+            }
+            if ($scHeaderPendingTutorialCount > 0) {
+                $scHeaderNotifications[] = [
+                    'title' => 'Tutorials need review',
+                    'message' => $scHeaderPendingTutorialCount . ' tutorial(s) are waiting for curation.',
+                    'link' => '../coordinator/curate_tutorials.php',
                 ];
             }
         } elseif ($role === 'general_user') {

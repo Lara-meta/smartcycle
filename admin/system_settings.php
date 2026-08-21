@@ -14,10 +14,6 @@ $defaults = [
     'language' => 'English',
     'campus_analytics' => true,
     'hub_map' => true,
-    'moderate_tutorials' => true,
-    'api_integrations' => true,
-    'maintenance_mode' => false,
-    'guest_access' => false,
 ];
 
 if (file_exists($settingsFile)) {
@@ -35,10 +31,6 @@ if (isset($_POST['action']) && $_POST['action'] === 'save_settings') {
         'language' => $_POST['language'] ?? 'English',
         'campus_analytics' => isset($_POST['campus_analytics']),
         'hub_map' => isset($_POST['hub_map']),
-        'moderate_tutorials' => isset($_POST['moderate_tutorials']),
-        'api_integrations' => isset($_POST['api_integrations']),
-        'maintenance_mode' => isset($_POST['maintenance_mode']),
-        'guest_access' => isset($_POST['guest_access']),
     ];
     file_put_contents(
         $settingsFile,
@@ -111,7 +103,7 @@ function getLanguageList() {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $pageTitle; ?></title>
     <link rel="stylesheet" href="../css/style.css"/>
-    <link rel="stylesheet" href="../css/admin.css"/>
+    <link rel="stylesheet" href="../css/adminn.css"/>
 </head>
 <body>
 <div class="sc-layout">
@@ -183,10 +175,6 @@ function getLanguageList() {
                     $toggles = [
                         'campus_analytics' => 'Enable Campus Analytics',
                         'hub_map' => 'Enable Hub Map',
-                        'moderate_tutorials' => 'Enable Moderate Tutorials',
-                        'api_integrations' => 'Enable API Integrations',
-                        'maintenance_mode' => 'Maintenance Mode',
-                        'guest_access' => 'Allow Guest Access',
                     ];
                     foreach ($toggles as $key => $label): ?>
                         <div class="sc-settings-row">
@@ -205,7 +193,7 @@ function getLanguageList() {
             </form>
 
             <form method="POST" action="../admin/system_settings.php"
-                  onsubmit="return confirm('Revert all settings to defaults?');" style="display:inline;"> 
+                  onsubmit="return confirm('Revert all settings to defaults?');" class="sc-inline-form">
                 <input type="hidden" name="action" value="revert_defaults">
                 <button type="submit" class="sc-btn-revert">Revert Defaults</button>
             </form>

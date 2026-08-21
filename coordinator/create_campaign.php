@@ -42,13 +42,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 <div class="sc-container">
     <div class="sc-page-header">
         <div>
-            <div class="sc-page-title">Campaign Creator Console</div>
+            <div class="sc-page-title">Create Campaign</div>
             <div class="sc-subtitle">Set up a new sustainability challenge for the campus.</div>
         </div>
     </div>
 
     <?php if (!empty($message)): ?>
-        <div class="sc-panel" style="border-left: 5px solid #1e4d2b; margin-bottom: 1.5rem;">
+        <div class="sc-panel sc-form-success">
             <b><?php echo htmlspecialchars($message); ?></b>
         </div>
     <?php endif; ?>
@@ -90,7 +90,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 
         
         <div class="sc-form-card">
-            <h2 style="margin-bottom: 1.5rem; color: #1e4d2b;">New Recycling Initiative</h2>
+            <h2 class="sc-form-card-title">Campaign Details</h2>
 
             <form method="POST" action="create_campaign.php" id="sc-campaign-form">
                 <div class="sc-form-group">

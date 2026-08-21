@@ -2920,3 +2920,129 @@ body {
 .verifier-style-26 {
     background: #f3f4f6;
 }
+
+.verifier-page h1,
+.verifier-page .page-title,
+.verifier-page .section-title {
+    font-size: clamp(1.5rem, 2.5vw, 2rem);
+    line-height: 1.25;
+}
+
+.verifier-page .panel,
+.verifier-page .panel-card,
+.verifier-page .filter-panel,
+.verifier-page .filter-panel-card,
+.verifier-page .chart-card,
+.verifier-page .history-card,
+.verifier-page .metric-card,
+.verifier-page .kpi-card,
+.verifier-page .stat-card,
+.verifier-page .table-card,
+.verifier-page .table-container,
+.verifier-page .table-section,
+.verifier-page .material-panel,
+.verifier-page .hub-nav-card,
+.verifier-page .verification-panel,
+.verifier-page .verification-form-panel,
+.verifier-page .settings-form-panel,
+.verifier-page .settings-nav-panel,
+.verifier-page .nested-card,
+.verifier-page .elevated-card,
+.verifier-page .breakdown-card {
+    border: 1px solid #dde3de;
+    border-radius: 6px;
+    box-shadow: none;
+    background-image: none;
+}
+
+.verifier-page button,
+.verifier-page .btn-action,
+.verifier-page .btn-review-elevated,
+.verifier-page .btn-filter-apply,
+.verifier-page input,
+.verifier-page select,
+.verifier-page textarea {
+    border-radius: 4px;
+    box-shadow: none;
+    transition: none;
+}
+
+.verifier-page table th {
+    background: #eef3ef;
+    color: #1e4d2b;
+}
+
+.verifier-page table tbody tr:hover {
+    background: #f7f9f7;
+}
+
+.btn-review-elevated {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 70px;
+    padding: 0.5rem 0.75rem;
+    border-radius: 4px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.verifier-link-button,
+.verifier-back-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: 1rem;
+    color: #1f5a35;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.verifier-link-button {
+    min-height: 40px;
+    padding: 0.55rem 0.9rem;
+    border: 1px solid #b9cdbf;
+    border-radius: 5px;
+    background: #fff;
+}
+
+.verifier-link-button:hover,
+.verifier-back-link:hover {
+    color: #143e24;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.verifier-card-link {
+    color: inherit;
+    text-decoration: none;
+}
+
+.verifier-card-link:hover {
+    border-color: #8fb09a;
+    background: #f7faf8;
+}
+
+.eco-impact-card,
+.verifier-card-link,
+.verifier-card-link:link,
+.verifier-card-link:visited,
+.verifier-card-link:hover,
+.verifier-card-link:focus,
+.verifier-card-link:active {
+    border-color: #205a33;
+    background: #205a33;
+    color: #fff;
+    text-decoration: none;
+    transform: none;
+    transition: none;
+}
+
+.eco-impact-card .eco-val,
+.eco-impact-card .eco-lbl,
+.verifier-card-link .eco-val,
+.verifier-card-link .eco-lbl {
+    color: #fff;
+}

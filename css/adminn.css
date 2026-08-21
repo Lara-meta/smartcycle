@@ -972,6 +972,124 @@
     outline: 2px solid rgba(45, 110, 62, 0.15);
 }
 
+.sc-settings-card {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 2rem;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.sc-settings-form {
+    display: grid;
+    gap: 1rem;
+}
+
+.sc-settings-form label {
+    display: grid;
+    gap: 0.4rem;
+    color: #333;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.sc-settings-form input,
+.sc-settings-form select,
+.sc-settings-form textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 0.7rem 0.8rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    background: #fff;
+    font: inherit;
+}
+
+.sc-settings-form input:focus,
+.sc-settings-form select:focus,
+.sc-settings-form textarea:focus {
+    border-color: #2d6e3e;
+    outline: 2px solid rgba(45, 110, 62, 0.15);
+}
+
+.sc-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.sc-error {
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    background: #fdeaea;
+    color: #a32020;
+}
+
+.sc-map-canvas {
+    height: 350px;
+    border-radius: 8px;
+}
+
+.sc-inline-form {
+    display: inline-block;
+    margin: 0;
+}
+
+.sc-empty-cell {
+    padding: 1.5rem;
+    color: #777;
+    text-align: center;
+}
+
+.sc-settings-card h1 {
+    margin: 0 0 1.5rem;
+    color: #1e4d2b;
+}
+
+.sc-settings-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.sc-settings-form .sc-btn-save,
+.sc-settings-form .sc-btn-revert {
+    min-width: 130px;
+    text-align: center;
+}
+
+.sc-edit-page {
+    display: grid;
+    align-content: start;
+    padding-top: 2rem;
+}
+
+.sc-edit-page .sc-settings-card {
+    border-color: #d8e2da;
+    box-shadow: 0 6px 18px rgba(30, 77, 43, 0.08);
+}
+
+.sc-edit-user-page .sc-settings-form,
+.sc-edit-hub-page .sc-settings-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sc-edit-page .sc-form-actions {
+    grid-column: 1 / -1;
+    padding-top: 0.5rem;
+    border-top: 1px solid #e5ebe6;
+}
+
+.sc-edit-page .sc-btn-save,
+.sc-edit-page .sc-btn-revert {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+    text-decoration: none;
+}
+
 .sc-profile-message {
     margin-bottom: 1rem;
     padding: 0.8rem 1rem;
@@ -1007,4 +1125,83 @@
     .sc-profile-grid {
         grid-template-columns: 1fr;
     }
+
+    .sc-settings-card {
+        padding: 1.25rem;
+    }
+
+    .sc-edit-page {
+        padding-top: 1rem;
+    }
+
+    .sc-edit-user-page .sc-settings-form,
+    .sc-edit-hub-page .sc-settings-form {
+        grid-template-columns: 1fr;
+    }
+
+    .sc-form-actions {
+        flex-direction: column;
+    }
+
+    .sc-settings-form .sc-btn-save,
+    .sc-settings-form .sc-btn-revert {
+        width: 100%;
+    }
+
+    .sc-table-actions {
+        min-width: 150px;
+    }
+}
+
+.sc-main h1 {
+    font-size: clamp(1.55rem, 2.5vw, 2rem);
+}
+
+.sc-card,
+.sc-panel,
+.sc-category-card,
+.sc-map-section,
+.sc-hub-list,
+.sc-analytics-panel,
+.sc-hub-performance-card,
+.sc-kpi-card,
+.sc-settings-section,
+.sc-profile-panel,
+.sc-settings-card {
+    border: 1px solid #dde3de;
+    border-radius: 6px;
+    box-shadow: none;
+    background-image: none;
+}
+
+.sc-btn-edit,
+.sc-btn-create,
+.sc-btn-save,
+.sc-btn-revert,
+.sc-btn-suspend,
+.sc-btn-activate,
+.sc-btn-deactivate,
+.sc-search-bar button {
+    border-radius: 4px;
+    box-shadow: none;
+    transition: none;
+}
+
+.sc-table th {
+    background: #eef3ef;
+    color: #1e4d2b;
+}
+
+.sc-table tbody tr:hover {
+    background: #f7f9f7;
+}
+
+.sc-category-thumb,
+.sc-category-thumb-icon {
+    background-image: none;
+}
+
+.sc-edit-page .sc-settings-card,
+.sc-edit-form-card {
+    box-shadow: none;
 }

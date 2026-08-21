@@ -50,6 +50,13 @@ $urgentCount       = count(array_filter($queue, fn($i) => $i['status'] === 'Urge
 function h(mixed $value): string {
     return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
+
+$queueMessage = '';
+if (isset($_GET['verified'])) {
+    $queueMessage = 'Activity verified successfully. The pending queue has been updated.';
+} elseif (isset($_GET['flagged'])) {
+    $queueMessage = 'Activity flagged and removed from the pending queue.';
+}
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -75,6 +82,10 @@ function h(mixed $value): string {
             <div class="app-body">
                 
                 <main class="queue-dashboard-container">
+
+                    <?php if ($queueMessage !== ''): ?>
+                        <div class="alert-success"><?= h($queueMessage) ?></div>
+                    <?php endif; ?>
 
                     <section class="top-metrics-row">
                         
@@ -194,7 +205,7 @@ function h(mixed $value): string {
                                                     <td><strong><?= number_format($item['est_weight'], 1) ?> kg</strong></td>
                                                     <td><?= date('d M Y', strtotime($item['dropoff_date'])) ?></td>
                                                     <td>
-                                                        <a href="hub_queue_verification.php?hub=<?= h($item['hub_id']) ?>&amp;verify=<?= h($item['id']) ?>" class="btn-review-elevated">Verify</a>
+                                                        <a href="verifier_settings.php?activity=<?= h($item['id']) ?>" class="btn-review-elevated">Verify</a>
                                                     </td>
                                                 </tr>
                                             <?php endforeach; ?>

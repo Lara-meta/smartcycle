@@ -766,3 +766,51 @@
         flex-direction: column;
     }
 }
+
+.sc-main h1 {
+    font-size: clamp(1.55rem, 2.5vw, 2rem);
+}
+
+.card,
+.log-activity-card,
+.campaign-card,
+.tutorial-card,
+.history-card,
+.profile-card,
+.profile-overview-card,
+.stat-card {
+    border: 1px solid #dde3de;
+    border-radius: 6px;
+    box-shadow: none;
+    background-image: none;
+}
+
+.btn,
+.history-filters a,
+.tutorials-header .btn,
+.status-badge,
+.badge-item {
+    border-radius: 4px;
+    box-shadow: none;
+    transition: none;
+}
+
+.badge-item {
+    background: #f6faf6;
+}
+
+.badge-icon {
+    border-radius: 4px;
+    background: #eef3ef;
+}
+
+.history-table th,
+.leaderboard-table th {
+    background: #eef3ef;
+    color: #1e4d2b;
+}
+
+.history-table tbody tr:hover,
+.leaderboard-table tbody tr:hover {
+    background: #f7f9f7;
+}

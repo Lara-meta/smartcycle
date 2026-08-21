@@ -4,6 +4,11 @@ require_once '../includes/session.php';
 requireRole('admin');
 require_once '../includes/db.php';
 
+$systemSettings = include __DIR__ . '/systemsettings_data.php';
+if (empty($systemSettings['campus_analytics'])) {
+    header('Location: system_settings.php');
+    exit();
+}
 
 $categoryStmt = $conn->prepare(
     "SELECT mc.CategoryName, SUM(ra.Weight) AS Total
@@ -89,7 +94,7 @@ $hubData = $hubStmt->fetchAll(PDO::FETCH_ASSOC);
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartCycle – <?php echo $pageTitle; ?></title>
     <link rel="stylesheet" href="../css/style.css"/>
-    <link rel="stylesheet" href="../css/admin.css?v=<?php echo filemtime(__DIR__ . '/../css/admin.css'); ?>"/>
+    <link rel="stylesheet" href="../css/adminn.css"/>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     
 

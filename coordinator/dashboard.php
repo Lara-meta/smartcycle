@@ -56,7 +56,9 @@ $dailyUpdates = $conn->query("SELECT COUNT(*) AS c FROM recycling_activity WHERE
 $targetsQuery = "SELECT c.CampaignID, c.TargetWeight, IFNULL(SUM(r.Weight),0) AS progress
                  FROM campaign c
                  LEFT JOIN campaign_participation cp ON c.CampaignID = cp.CampaignID
-                 LEFT JOIN recycling_activity r ON cp.UserID = r.UserID AND r.Status = 'verified'
+                 LEFT JOIN recycling_activity r ON cp.UserID = r.UserID
+                      AND r.Status = 'verified'
+                      AND r.DateLogged BETWEEN c.StartDate AND c.EndDate
                  GROUP BY c.CampaignID
                  HAVING progress >= c.TargetWeight AND c.TargetWeight > 0";
 $targetsReached = count($conn->query($targetsQuery)->fetchAll(PDO::FETCH_ASSOC));
@@ -243,7 +245,7 @@ $deadlines = $conn->query($deadlinesQuery)->fetchAll(PDO::FETCH_ASSOC);
                 </div>
             </div>
 
-            <div class="sc-panel" style="margin-top: 1rem;">
+            <div class="sc-panel sc-spaced-panel">
                 <div class="sc-panel-title">Upcoming Campaign Deadlines</div>
                 <?php if (empty($deadlines)): ?>
                     <p class="sc-subtitle">No active campaigns with a set end date.</p>

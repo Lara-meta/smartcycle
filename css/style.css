@@ -120,7 +120,44 @@
 
 .sc-main  {
     flex: 1;
+    width: 100%;
+    min-width: 0;
     padding: 1.5rem;
+    color: #27332a;
+}
+
+.sc-main > h1 {
+    margin: 0 0 1.5rem;
+    color: #1e4d2b;
+    font-size: clamp(1.65rem, 3vw, 2.25rem);
+    line-height: 1.2;
+}
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+}
+
+button,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid rgba(46, 125, 50, 0.25);
+    outline-offset: 2px;
+}
+
+img,
+canvas,
+svg {
+    max-width: 100%;
 }
 
 .sc-hamburger  {
@@ -287,6 +324,51 @@ html, body  {
     margin: 0.25rem 0;
     color: #555;
     font-size: 0.85rem;
+}
+
+@media (max-width: 768px) {
+    .sc-main {
+        padding: 1rem;
+    }
+
+    .sc-topbar {
+        height: 56px;
+        padding: 0 1rem;
+    }
+
+    .sc-topbar-left {
+        min-width: 0;
+        gap: 0.65rem;
+    }
+
+    .sc-page-title {
+        overflow: hidden;
+        font-size: 1rem;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .sc-notification-dropdown {
+        position: fixed;
+        top: 62px;
+        right: 1rem;
+        left: 1rem;
+        width: auto;
+    }
+
+    .sc-footer {
+        padding: 1rem;
+    }
+}
+
+@media (max-width: 420px) {
+    .sc-topbar-divider {
+        display: none;
+    }
+
+    .sc-topbar-right {
+        gap: 0.35rem;
+    }
 }
 
 .sc-sidebar-footer p  {
@@ -741,4 +823,38 @@ html, body  {
     .public-card-grid {
         grid-template-columns: 1fr;
     }
+}
+
+.sc-content-wrapper {
+    background: #f7f8f7;
+}
+
+.sc-topbar,
+.sc-footer {
+    box-shadow: none;
+}
+
+.sc-hamburger,
+.sc-profile-btn,
+.public-button,
+.auth-form button {
+    border-radius: 4px;
+}
+
+.sc-sidebar-nav a,
+.sc-profile-dropdown a,
+.sc-notification-item {
+    transition: none;
+}
+
+.public-hero {
+    background: #f1f5f1;
+}
+
+.public-card,
+.auth-card,
+.sc-profile-dropdown,
+.sc-notification-dropdown {
+    border-radius: 6px;
+    box-shadow: none;
 }

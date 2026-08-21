@@ -4,13 +4,20 @@ require_once '../includes/session.php';
 requireRole('coordinator');
 require_once '../includes/db.php';
 
-if (isset($_GET['action'], $_GET['id']) && in_array($_GET['action'], ['approve', 'reject'], true)) {
-    $tutorialId = (int) $_GET['id'];
-    $newStatus = $_GET['action'] === 'approve' ? 'Approved' : 'Rejected';
-    $stmt = $conn->prepare('UPDATE upcycling_tutorial SET Status = ? WHERE TutorialID = ?');
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'], $_POST['tutorial_id']) && in_array($_POST['action'], ['approve', 'reject'], true)) {
+    $tutorialId = (int) $_POST['tutorial_id'];
+    $newStatus = $_POST['action'] === 'approve' ? 'Approved' : 'Rejected';
+    $stmt = $conn->prepare("UPDATE upcycling_tutorial SET Status = ? WHERE TutorialID = ? AND Status = 'Pending'");
     $stmt->execute([$newStatus, $tutorialId]);
-    header('Location: curate_tutorials.php?preview=' . $tutorialId);
+    $statusQuery = isset($_POST['status_filter']) ? '&status=' . urlencode($_POST['status_filter']) : '';
+    header('Location: curate_tutorials.php?preview=' . $tutorialId . $statusQuery);
     exit();
+}
+
+$allowedFilters = ['all', 'Pending', 'Approved', 'Rejected'];
+$statusFilter = $_GET['status'] ?? 'all';
+if (!in_array($statusFilter, $allowedFilters, true)) {
+    $statusFilter = 'all';
 }
 
 $listQuery = "SELECT t.TutorialID, t.Title, t.Description, t.DifficultyLevel,
@@ -20,9 +27,14 @@ $listQuery = "SELECT t.TutorialID, t.Title, t.Description, t.DifficultyLevel,
                       FROM tutorial_comment tc
                       WHERE tc.TutorialID = t.TutorialID) AS AvgRating
               FROM upcycling_tutorial t
-              JOIN user u ON t.UserID = u.UserID
-              ORDER BY t.Status ASC, t.DateSubmitted DESC";
-$tutorials = $conn->query($listQuery)->fetchAll(PDO::FETCH_ASSOC);
+              JOIN user u ON t.UserID = u.UserID";
+if ($statusFilter !== 'all') {
+    $listQuery .= ' WHERE t.Status = ?';
+}
+$listQuery .= ' ORDER BY t.Status ASC, t.DateSubmitted DESC';
+$listStmt = $conn->prepare($listQuery);
+$listStmt->execute($statusFilter === 'all' ? [] : [$statusFilter]);
+$tutorials = $listStmt->fetchAll(PDO::FETCH_ASSOC);
 
 $previewId = isset($_GET['preview']) ? (int) $_GET['preview'] : ($tutorials[0]['TutorialID'] ?? 0);
 $selected = null;
@@ -32,6 +44,10 @@ foreach ($tutorials as $tutorial) {
         $selected = $tutorial;
         break;
     }
+}
+if ($selected === null && !empty($tutorials)) {
+    $selected = $tutorials[0];
+    $previewId = (int) $selected['TutorialID'];
 }
 ?>
 <!DOCTYPE html>
@@ -52,7 +68,7 @@ foreach ($tutorials as $tutorial) {
             <div class="sc-container">
                 <div class="sc-page-header">
                     <div>
-                        <div class="sc-page-title">Content Curation Panel</div>
+                        <div class="sc-page-title">Tutorial Review</div>
                         <div class="sc-subtitle">Review, approve, and reject submitted tutorials.</div>
                     </div>
                 </div>
@@ -65,23 +81,32 @@ foreach ($tutorials as $tutorial) {
                     <div class="sc-curate-layout">
                         <div class="sc-panel">
                             <div class="sc-panel-title">Submitted Tutorials</div>
+                            <nav class="sc-curate-filters" aria-label="Tutorial status filters">
+                                <?php foreach ($allowedFilters as $filter): ?>
+                                    <a href="curate_tutorials.php?status=<?php echo urlencode($filter); ?>"
+                                       class="<?php echo $statusFilter === $filter ? 'active' : ''; ?>">
+                                        <?php echo $filter === 'all' ? 'All' : htmlspecialchars($filter); ?>
+                                    </a>
+                                <?php endforeach; ?>
+                            </nav>
                             <input type="text" id="sc-table-search" placeholder="Search tutorials..." class="sc-curate-search">
                             <div class="sc-curate-list-wrap">
                                 <table class="sc-table">
                                     <tr>
                                         <th></th>
                                         <th>Title</th>
-                                        <th>Rating</th>
+                                        <th>Status</th>
                                     </tr>
                                     <?php foreach ($tutorials as $tutorial): ?>
                                         <tr class="<?php echo (int) $tutorial['TutorialID'] === $previewId ? 'sc-row-active' : ''; ?>">
-                                            <td><span class="sc-tutorial-icon">📄</span></td>
+                                            <td><span class="sc-tutorial-icon" aria-hidden="true">📄</span></td>
                                             <td>
-                                                <a href="curate_tutorials.php?preview=<?php echo (int) $tutorial['TutorialID']; ?>">
+                                                <a class="sc-tutorial-link" href="curate_tutorials.php?preview=<?php echo (int) $tutorial['TutorialID']; ?>&amp;status=<?php echo urlencode($statusFilter); ?>">
                                                     <?php echo htmlspecialchars($tutorial['Title']); ?>
                                                 </a>
+                                                <span class="sc-tutorial-rating"><?php echo $tutorial['AvgRating'] !== null ? number_format($tutorial['AvgRating'], 1) . ' / 5' : 'Not rated'; ?></span>
                                             </td>
-                                            <td><?php echo $tutorial['AvgRating'] !== null ? number_format($tutorial['AvgRating'], 1) : '—'; ?></td>
+                                            <td><span class="sc-badge sc-badge-<?php echo htmlspecialchars(strtolower($tutorial['Status'])); ?>"><?php echo htmlspecialchars($tutorial['Status']); ?></span></td>
                                         </tr>
                                     <?php endforeach; ?>
                                 </table>
@@ -131,16 +156,16 @@ foreach ($tutorials as $tutorial) {
                                     </span>
                                 </p>
                                 <?php if ($selected['Status'] === 'Pending'): ?>
-                                    <a href="curate_tutorials.php?action=approve&amp;id=<?php echo (int) $selected['TutorialID']; ?>"
-                                       class="sc-btn sc-btn-primary sc-confirm-action sc-curate-action"
-                                       data-confirm-msg="Approve and publish this tutorial?">
-                                        Approve &amp; Publish
-                                    </a>
-                                    <a href="curate_tutorials.php?action=reject&amp;id=<?php echo (int) $selected['TutorialID']; ?>"
-                                       class="sc-btn sc-btn-danger sc-confirm-action sc-curate-action"
-                                       data-confirm-msg="Reject this tutorial submission?">
-                                        Reject
-                                    </a>
+                                    <form method="POST" action="curate_tutorials.php?preview=<?php echo (int) $selected['TutorialID']; ?>" onsubmit="return confirm('Approve and publish this tutorial?');">
+                                        <input type="hidden" name="tutorial_id" value="<?php echo (int) $selected['TutorialID']; ?>">
+                                        <input type="hidden" name="status_filter" value="<?php echo htmlspecialchars($statusFilter); ?>">
+                                        <button type="submit" name="action" value="approve" class="sc-btn sc-btn-success sc-curate-action">Approve &amp; Publish</button>
+                                    </form>
+                                    <form method="POST" action="curate_tutorials.php?preview=<?php echo (int) $selected['TutorialID']; ?>" onsubmit="return confirm('Reject this tutorial submission?');">
+                                        <input type="hidden" name="tutorial_id" value="<?php echo (int) $selected['TutorialID']; ?>">
+                                        <input type="hidden" name="status_filter" value="<?php echo htmlspecialchars($statusFilter); ?>">
+                                        <button type="submit" name="action" value="reject" class="sc-btn sc-btn-danger sc-curate-action">Reject</button>
+                                    </form>
                                 <?php else: ?>
                                     <p class="sc-subtitle">This tutorial has already been reviewed.</p>
                                 <?php endif; ?>

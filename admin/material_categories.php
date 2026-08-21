@@ -33,7 +33,7 @@
             $archiveStmt->bindValue(':id', $categoryId, PDO::PARAM_INT);
             $archiveStmt->execute();
         }
-        header("Location: /RWDD2503/smartcycle/admin/material_categories.php");
+        header('Location: material_categories.php');
         exit();
     }
 
@@ -44,7 +44,7 @@
             $restoreStmt->bindValue(':id', $categoryId, PDO::PARAM_INT);
             $restoreStmt->execute();
         }
-        header("Location: /RWDD2503/smartcycle/admin/material_categories.php");
+        header('Location: material_categories.php');
         exit();
     }
 
@@ -69,7 +69,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?php echo $pageTitle; ?></title>
     <link rel="stylesheet" href="../css/style.css"/>
-    <link rel="stylesheet" href="../css/admin.css"/>
+    <link rel="stylesheet" href="../css/adminn.css"/>
 </head>
 <body>
     <div class="sc-layout">
@@ -77,7 +77,7 @@
     <div class="sc-content-wrapper">
         <?php include '../includes/header.php'; ?>
         <main class="sc-main">
-            <h1>Content Moderation Queue</h1>
+            <h1>Material Categories</h1>
             <form method="GET" class="sc-search-bar">
             <select name="filter">
                 <option value="Active" <?php echo $filterBy === 'Active' ? 'selected' : ''; ?>>Active</option>
@@ -99,15 +99,15 @@
                         <p><?php echo htmlspecialchars($category['Description']); ?></p>
                     </div>
                     <div class="sc-category-actions">
-                        <a class="sc-btn-edit" href="/RWDD2503/smartcycle/admin/edit_category.php?id=<?php echo $category['CategoryID']; ?>">Edit</a>
+                        <a class="sc-btn-edit" href="edit_category.php?id=<?php echo (int) $category['CategoryID']; ?>">Edit</a>
                             <?php if ($category['Status'] === 'Active'): ?>
-                                <form method="POST" action="/RWDD2503/smartcycle/admin/material_categories.php" onsubmit="return confirm('Archive this category? It will no longer appear in the active list.');">
+                                <form method="POST" action="material_categories.php" onsubmit="return confirm('Archive this category? It will no longer appear in the active list.');">
                                     <input type="hidden" name="action" value="archive">
                                     <input type="hidden" name="category_id" value="<?php echo $category['CategoryID']; ?>">
                                     <button type="submit" class="sc-btn-suspend">Archive</button>
                                 </form>
                             <?php else: ?>
-                                <form method="POST" action="/RWDD2503/smartcycle/admin/material_categories.php">
+                                <form method="POST" action="material_categories.php">
                                     <input type="hidden" name="action" value="restore">
                                     <input type="hidden" name="category_id" value="<?php echo $category['CategoryID']; ?>">
                                     <button type="submit" class="sc-btn-activate">Restore</button>
@@ -121,7 +121,7 @@
             <?php endif; ?>
         </div>
             <div class="sc-create-btn-wrapper">
-                <a class="sc-btn-create" href="/RWDD2503/smartcycle/admin/create_category.php">Create a new category</a>
+                <a class="sc-btn-create" href="create_category.php">Create a new category</a>
             </div>
         </main>
         <?php include '../includes/footer.php'; ?>

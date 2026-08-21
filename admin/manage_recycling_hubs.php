@@ -3,6 +3,8 @@
     require_once '../includes/session.php';
     requireRole('admin');
     require_once '../includes/db.php';
+    $systemSettings = include __DIR__ . '/systemsettings_data.php';
+    $hubMapEnabled = !empty($systemSettings['hub_map']);
 
     if (isset($_POST['action']) && isset($_POST['hub_id'])) {
         $newStatus = $_POST['action'] === 'deactivate' ? 'Inactive' : 'Active';
@@ -28,9 +30,11 @@ $hubs = $stmt->fetchAll();
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SmartCycle – <?php echo $pageTitle; ?></title>
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/admin.css">
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <link rel="stylesheet" href="../css/adminn.css">
+    <?php if ($hubMapEnabled): ?>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <?php endif; ?>
 </head>
 <body>
 <div class="sc-layout">
@@ -53,23 +57,25 @@ $hubs = $stmt->fetchAll();
                 <button type="submit">Search</button>
             </form>
 
-            <div class="sc-map-section">
-    <div class="sc-map-header">
-        <h2>Recycling Hub Location</h2>
-        <select id="material-filter" class="sc-map-filter">
-            <option value="">All Materials</option>
-            <option value="Plastic">Plastic</option>
-            <option value="Aluminium">Aluminium</option>
-            <option value="Paper">Paper</option>
-            <option value="Glass">Glass</option>
-            <option value="Metal">Metal</option>
-        </select>
-    </div>
-        <div id="sc-map" style="height: 350px; border-radius: 8px;"></div>
-</div>
-<script>
-    const hubData = <?php echo json_encode($hubs); ?>;
-</script>
+            <?php if ($hubMapEnabled): ?>
+                <div class="sc-map-section">
+                    <div class="sc-map-header">
+                        <h2>Recycling Hub Location</h2>
+                        <select id="material-filter" class="sc-map-filter">
+                            <option value="">All Materials</option>
+                            <option value="Plastic">Plastic</option>
+                            <option value="Aluminium">Aluminium</option>
+                            <option value="Paper">Paper</option>
+                            <option value="Glass">Glass</option>
+                            <option value="Metal">Metal</option>
+                        </select>
+                    </div>
+                    <div id="sc-map" class="sc-map-canvas"></div>
+                </div>
+                <script>
+                    const hubData = <?php echo json_encode($hubs); ?>;
+                </script>
+            <?php endif; ?>
                 
 
             <div class="sc-hub-list">
@@ -95,9 +101,9 @@ $hubs = $stmt->fetchAll();
                                     <td><?php echo htmlspecialchars($hub['Materials'] ?? 'Mixed'); ?></td>
                                     <td><?php echo $hub['Capacity']; ?> kg</td>
                                     <td class="sc-table-actions">
-                                        <a href="/smartcycle/admin/edit_hub.php?id=<?php echo $hub['HubID']; ?>"
+                                        <a href="edit_hub.php?id=<?php echo (int) $hub['HubID']; ?>"
                                            class="sc-btn-edit">Edit</a>
-                                        <form method="POST" style="display:inline;">
+                                        <form method="POST" class="sc-inline-form">
                                             <input type="hidden" name="hub_id" value="<?php echo $hub['HubID']; ?>">
                                             <input type="hidden" name="action"
                                                    value="<?php echo ($hub['Status'] ?? 'Active') === 'Active' ? 'deactivate' : 'activate'; ?>">
@@ -111,7 +117,7 @@ $hubs = $stmt->fetchAll();
                             <?php endforeach; ?>
                         <?php else: ?>
                             <tr>
-                                <td colspan="6" style="text-align:center; padding:1rem; color:#888;">
+                                <td colspan="6" class="sc-empty-cell">
                                     No hubs found.
                                 </td>
                             </tr>

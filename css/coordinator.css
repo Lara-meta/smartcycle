@@ -218,6 +218,82 @@
     background-color: #c9302c;
 }
 
+.sc-action-form {
+    display: inline-block;
+}
+
+.sc-edit-form-card {
+    max-width: 900px;
+    margin: 0 auto;
+    border: 1px solid #d8e2da;
+    box-shadow: 0 6px 18px rgba(30, 77, 43, 0.08);
+}
+
+.sc-edit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid #e5ebe6;
+}
+
+.sc-edit-campaign-page {
+    padding-top: 2rem;
+}
+
+.sc-edit-campaign-page .sc-edit-actions .sc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 130px;
+    min-height: 42px;
+}
+
+.sc-form-error {
+    border-left: 5px solid #c9302c;
+    color: #8a1f1c;
+}
+
+.sc-form-success {
+    margin-bottom: 1.5rem;
+    border-left: 5px solid #1e4d2b;
+}
+
+.sc-form-card-title {
+    margin: 0 0 1.5rem;
+    color: #1e4d2b;
+}
+
+.sc-empty-state {
+    padding: 2rem;
+    color: #777;
+    text-align: center;
+}
+
+.sc-progress-cell {
+    min-width: 160px;
+}
+
+.sc-progress-note {
+    margin-top: 0.3rem;
+    color: #666;
+    font-size: 0.8rem;
+}
+
+.sc-block-action {
+    display: block;
+    margin-top: 0.8rem;
+    text-align: center;
+}
+
+.sc-block-action-compact {
+    margin-top: 0.5rem;
+}
+
+.sc-spaced-panel {
+    margin-top: 1rem;
+}
+
 
 .sc-badge {
     display: inline-block;
@@ -789,6 +865,7 @@
 
 .sc-curate-action {
     display: block;
+    width: 100%;
     margin-bottom: 0.6rem;
     text-align: center;
 }
@@ -889,23 +966,15 @@
     display: grid;
     grid-template-columns: 2fr 1fr;
     gap: 1.5rem;
-    align-items: stretch;
+    align-items: start;
 }
 
 .sc-impact-side {
-    display: flex;
-    flex-direction: column;
+    align-self: start;
 }
 
 .sc-campaigns-panel {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
     margin-bottom: 0;
-}
-
-.sc-campaigns-panel > a.sc-btn-primary:last-child {
-    margin-top: auto;
 }
 
 @media (max-width: 900px) {
@@ -1066,5 +1135,512 @@
     .sc-profile-grid {
         grid-template-columns: 1fr;
     }
+
+    .sc-page-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .sc-page-header > .sc-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .sc-table-container {
+        overflow-x: auto;
+    }
+
+    .sc-edit-form-card {
+        padding: 1.25rem;
+    }
+
+    .sc-edit-campaign-page {
+        padding-top: 1rem;
+    }
+
+    .sc-edit-actions {
+        flex-direction: column;
+    }
+
+    .sc-edit-actions .sc-btn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.sc-page-title {
+    font-size: clamp(1.55rem, 2.5vw, 2rem);
+}
+
+.sc-panel,
+.sc-card,
+.sc-form-card,
+.sc-table-container,
+.sc-campaign-card,
+.sc-stat-card,
+.sc-metric-card,
+.sc-profile-panel,
+.sc-edit-form-card {
+    border: 1px solid #dde3de;
+    border-radius: 6px;
+    box-shadow: none;
+    background-image: none;
+}
+
+.sc-btn,
+.sc-btn-save,
+.sc-form-group input,
+.sc-form-group select,
+.sc-form-group textarea {
+    border-radius: 4px;
+    box-shadow: none;
+    transition: none;
+}
+
+.sc-step-dot,
+.sc-badge {
+    box-shadow: none;
+}
+
+.sc-table th {
+    background: #eef3ef;
+    color: #1e4d2b;
+}
+
+.sc-table tbody tr:hover {
+    background: #f7f9f7;
+}
+
+.sc-content-wrapper {
+    background: #f6f7f6;
+}
+
+.sc-main {
+    padding: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+
+.sc-container {
+    max-width: 1500px;
+    margin: 0 auto;
+}
+
+.sc-page-header {
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+    padding-bottom: 1.15rem;
+    border-bottom: 1px solid #dfe5e0;
+}
+
+.sc-page-title,
+.sc-main > h1 {
+    margin: 0;
+    color: #173f25;
+    font-size: clamp(1.65rem, 2.7vw, 2.25rem);
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.sc-page-header .sc-subtitle {
+    margin: 0.4rem 0 0;
+    color: #687169;
+    line-height: 1.5;
+}
+
+.sc-panel,
+.sc-form-card,
+.sc-table-container,
+.sc-stat-card,
+.sc-metric-card,
+.sc-profile-panel,
+.sc-tracking-stats,
+.sc-step-tracker {
+    border: 1px solid #dfe5e0;
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgba(25, 56, 35, 0.04);
+}
+
+.sc-panel,
+.sc-profile-panel {
+    padding: clamp(1.15rem, 2vw, 1.6rem);
+}
+
+.sc-panel-title,
+.sc-form-card-title,
+.sc-profile-panel h2 {
+    margin: 0 0 1.1rem;
+    color: #244c31;
+    font-size: 1rem;
+    font-weight: 700;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+.sc-btn,
+.sc-btn-save {
+    min-height: 40px;
+    padding: 0.6rem 1rem;
+    border-radius: 5px;
+    font-size: 0.88rem;
+    font-weight: 650;
+}
+
+.sc-btn-primary,
+.sc-btn-save {
+    background: #205a33;
+}
+
+.sc-btn-primary:hover,
+.sc-btn-save:hover {
+    background: #184627;
+}
+
+.sc-btn-action {
+    min-height: 34px;
+    padding: 0.42rem 0.7rem;
+    border: 1px solid #bad2c0;
+    background: #edf5ef;
+    color: #205a33;
+}
+
+.sc-btn-action:hover {
+    background: #dfeee2;
+}
+
+.sc-btn-secondary {
+    min-height: 34px;
+    padding: 0.42rem 0.7rem;
+    border: 1px solid #cbd5cd;
+    background: #fff;
+    color: #334a39;
+}
+
+.sc-btn-secondary:hover {
+    border-color: #96aa9b;
+    background: #f5f7f5;
+}
+
+.sc-btn-success {
+    min-height: 34px;
+    padding: 0.42rem 0.75rem;
+    border: 1px solid #377c4a;
+    background: #377c4a;
+    color: #fff;
+}
+
+.sc-btn-success:hover {
+    border-color: #2b663c;
+    background: #2b663c;
+}
+
+.sc-btn-danger {
+    min-height: 34px;
+    padding: 0.42rem 0.7rem;
+    border: 1px solid #e3bdb9;
+    background: #fff;
+    color: #a33a32;
+}
+
+.sc-action-form {
+    margin: 0.15rem 0.1rem;
+}
+
+.sc-campaign-actions {
+    min-width: 235px;
+}
+
+.sc-campaign-actions > .sc-btn,
+.sc-campaign-actions .sc-action-form {
+    vertical-align: middle;
+}
+
+.sc-campaign-actions > .sc-btn {
+    margin: 0.15rem 0.1rem;
+}
+
+.sc-campaign-actions .sc-btn {
+    min-width: 64px;
+    text-align: center;
+}
+
+.sc-campaign-actions .sc-btn-danger {
+    min-width: 110px;
+}
+
+.sc-curate-action {
+    min-height: 44px;
+    margin-bottom: 0.7rem;
+}
+
+.sc-curate-status + form {
+    margin-bottom: 0.55rem;
+}
+
+.sc-curate-action.sc-btn-danger {
+    border-color: #d6a39f;
+    background: #fff;
+    color: #a33a32;
+}
+
+.sc-curate-action.sc-btn-danger:hover {
+    border-color: #a33a32;
+    background: #fbefee;
+}
+
+.sc-campaign-card .sc-block-action {
+    margin-top: 1rem;
+}
+
+.sc-campaigns-panel > .sc-btn-primary:last-child {
+    min-height: 44px;
+    margin-top: 1rem;
+}
+
+.sc-table th {
+    padding: 0.8rem 1rem;
+    border-bottom: 1px solid #d9e1da;
+    background: #f1f4f1;
+    font-size: 0.78rem;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+.sc-table td {
+    padding: 0.9rem 1rem;
+    color: #303631;
+}
+
+.sc-table tbody tr:last-child td {
+    border-bottom: 0;
+}
+
+.sc-form-card {
+    padding: clamp(1.25rem, 2.5vw, 2rem);
+}
+
+.sc-form-group label,
+.sc-profile-field label {
+    color: #38423a;
+    font-size: 0.85rem;
+    font-weight: 650;
+}
+
+.sc-form-group input[type="text"],
+.sc-form-group input[type="email"],
+.sc-form-group input[type="password"],
+.sc-form-group input[type="date"],
+.sc-form-group input[type="number"],
+.sc-form-group textarea,
+.sc-form-group select,
+.sc-profile-field input,
+.sc-curate-search {
+    box-sizing: border-box;
+    min-height: 42px;
+    border: 1px solid #cfd7d0;
+    border-radius: 5px;
+    background: #fff;
+}
+
+.sc-form-group input:focus,
+.sc-form-group textarea:focus,
+.sc-form-group select:focus,
+.sc-profile-field input:focus,
+.sc-curate-search:focus {
+    border-color: #39784b;
+    outline: 2px solid rgba(57, 120, 75, 0.12);
+}
+
+.sc-stat-grid,
+.sc-metrics-grid {
+    gap: 1rem;
+}
+
+.sc-stat-card {
+    min-height: 92px;
+    padding: 1rem 1.1rem;
+}
+
+.sc-stat-icon {
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: 50%;
+    background: #edf5ef;
+    font-size: 1.15rem;
+}
+
+.sc-stat-label {
+    color: #707871;
+    font-size: 0.7rem;
+}
+
+.sc-stat-value {
+    font-size: 1.4rem;
+}
+
+.sc-metric-card {
+    padding: 1.2rem;
+    border-left: 3px solid #39784b;
+}
+
+.sc-metric-card .sc-value {
+    font-size: 1.55rem;
+}
+
+.sc-progress-bar-bg,
+.sc-track-bar-bg {
+    background: #e7ebe7;
+}
+
+.sc-progress-bar-fill,
+.sc-track-bar-fill,
+.sc-bar {
+    background: #5ba36d;
+}
+
+.sc-step-tracker {
+    padding: 1.25rem 1rem;
+    background: #fafbfa;
+}
+
+.sc-step-tracker-title {
+    color: #526055;
+    letter-spacing: 0.03em;
+}
+
+.sc-campaign-card {
+    border-color: #dfe5e0;
+    border-radius: 6px;
+    background: #fbfcfb;
+}
+
+.sc-preview-icon {
+    border: 1px solid #e2e7e3;
+    background: #f7f9f7;
+}
+
+.sc-profile-grid {
+    margin-top: 1.5rem;
+}
+
+.sc-profile-logout {
+    border-radius: 5px;
+}
+
+@media (max-width: 1100px) {
+    .sc-dash-grid,
+    .sc-impact-layout,
+    .sc-tracking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .sc-campaign-layout {
+        grid-template-columns: 190px minmax(0, 1fr);
+    }
+
+    .sc-campaign-side {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 760px) {
+    .sc-main {
+        padding: 1rem;
+    }
+
+    .sc-page-header {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .sc-page-header > .sc-btn {
+        width: 100%;
+        text-align: center;
+    }
+
+    .sc-campaign-layout,
+    .sc-curate-layout,
+    .sc-profile-grid,
+    .sc-form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .sc-step-tracker {
+        display: none;
+    }
+
+    .sc-stat-grid,
+    .sc-metrics-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .sc-stat-grid,
+    .sc-metrics-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sc-form-card,
+    .sc-panel,
+    .sc-profile-panel {
+        padding: 1rem;
+    }
+}
+
+.sc-curate-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 0.85rem;
+}
+
+.sc-curate-filters a {
+    padding: 0.4rem 0.75rem;
+    border: 1px solid #d2dad3;
+    border-radius: 999px;
+    color: #4d5850;
+    font-size: 0.78rem;
+    font-weight: 650;
+    text-decoration: none;
+}
+
+.sc-curate-filters a:hover {
+    border-color: #8faa96;
+    background: #f4f7f4;
+    color: #205a33;
+}
+
+.sc-curate-filters a.active {
+    border-color: #205a33;
+    background: #205a33;
+    color: #fff;
+}
+
+.sc-tutorial-link {
+    display: block;
+    color: #205a33;
+    font-weight: 650;
+    line-height: 1.35;
+    text-decoration: none;
+}
+
+.sc-tutorial-link:hover {
+    color: #123c21;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.sc-tutorial-rating {
+    display: block;
+    margin-top: 0.25rem;
+    color: #7a827b;
+    font-size: 0.76rem;
+}
+
+.sc-row-active {
+    background-color: #edf5ef;
+    box-shadow: inset 3px 0 #39784b;
 }
 

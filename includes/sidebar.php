@@ -7,6 +7,8 @@ $role = $_SESSION['role'] ?? '';
 $name = $_SESSION['name'] ?? 'User';
 
 $currentPage = basename($_SERVER['PHP_SELF']);
+$scSystemSettingsFile = __DIR__ . '/../admin/systemsettings_data.php';
+$scSystemSettings = file_exists($scSystemSettingsFile) ? include $scSystemSettingsFile : [];
 function scNavClass($page, $currentPage) {
     return $page === $currentPage ? 'sc-nav-active' : '';
 };
@@ -32,10 +34,9 @@ function scNavClass($page, $currentPage) {
                     <li><a href="../general_user/leaderboard.php" class="<?php echo scNavClass('leaderboard.php', $currentPage); ?>">Leaderboard</a></li>
                 <?php elseif ($role === 'verifier'): ?>
                     <li><a href="../verifier/verify_pending_queue.php" class="<?php echo scNavClass('verify_pending_queue.php', $currentPage); ?>">Pending Queue</a></li>
-                    <li><a href="../verifier/hub_queue_verification.php" class="<?php echo scNavClass('hub_queue_verification.php', $currentPage); ?>">Hub Verification</a></li>
                     <li><a href="../verifier/hub_inventory_status.php" class="<?php echo scNavClass('hub_inventory_status.php', $currentPage); ?>">Hub Inventory</a></li>
                     <li><a href="../verifier/verifier_reports.php" class="<?php echo scNavClass('verifier_reports.php', $currentPage); ?>">Reports</a></li>
-                    <li><a href="../verifier/verifier_settings.php" class="<?php echo scNavClass('verifier_settings.php', $currentPage); ?>">Settings</a></li>
+                    <li><a href="../verifier/verifier_settings.php" class="<?php echo scNavClass('verifier_settings.php', $currentPage); ?>">Activity Verification</a></li>
                 <?php elseif ($role === 'coordinator'): ?>
                     <li><a href="../coordinator/dashboard.php" class="<?php echo scNavClass('dashboard.php',$currentPage);?>">Dashboard</a></li>
                     <li><a href="../coordinator/create_campaign.php" class="<?php echo scNavClass('create_campaign.php', $currentPage); ?>">Create Campaign</a></li>
@@ -45,9 +46,10 @@ function scNavClass($page, $currentPage) {
                 <?php elseif ($role === 'admin'): ?>
                     <li><a href="../admin/users.php" class="<?php echo scNavClass('users.php', $currentPage); ?>">Manage Users</a></li>
                     <li><a href="../admin/material_categories.php" class="<?php echo scNavClass('material_categories.php', $currentPage); ?>">Material Categories</a></li>
-                    <li><a href="../admin/moderate_tutorials.php" class="<?php echo scNavClass('moderate_tutorials.php', $currentPage); ?>">Moderate Tutorials</a></li>
                     <li><a href="../admin/manage_recycling_hubs.php" class="<?php echo scNavClass('manage_recycling_hubs.php', $currentPage); ?>">Manage Hubs</a></li>
-                    <li><a href="../admin/system_analytics_dashboard.php" class="<?php echo scNavClass('system_analytics_dashboard.php', $currentPage); ?>">System Analytics</a></li>
+                    <?php if ($scSystemSettings['campus_analytics'] ?? true): ?>
+                        <li><a href="../admin/system_analytics_dashboard.php" class="<?php echo scNavClass('system_analytics_dashboard.php', $currentPage); ?>">System Analytics</a></li>
+                    <?php endif; ?>
                     <li><a href="../admin/system_settings.php" class="<?php echo scNavClass('system_settings.php', $currentPage); ?>">Settings</a></li>
                 <?php else: ?>
                     <li><a href="../index.php">Home</a></li>

@@ -139,20 +139,20 @@ function h(mixed $value): string {
                         <?php endif; ?>
 
                         <div class="eco-impact-grid">
-                            <div class="eco-impact-card">
+                            <a href="verifier_reports.php" class="eco-impact-card verifier-card-link">
                                 <div class="eco-icon">&#127795;</div>
                                 <div>
                                     <div class="eco-val"><?= number_format($verifiedCount) ?></div>
                                     <div class="eco-lbl">Verified Activities</div>
                                 </div>
-                            </div>
-                            <div class="eco-impact-card">
+                            </a>
+                            <a href="verify_pending_queue.php" class="eco-impact-card verifier-card-link">
                                 <div class="eco-icon">&#9889;</div>
                                 <div>
                                     <div class="eco-val"><?= number_format($pendingCount) ?></div>
                                     <div class="eco-lbl">Pending Activities</div>
                                 </div>
-                            </div>
+                            </a>
                             <div class="eco-impact-card">
                                 <div class="eco-icon">&#127803;</div>
                                 <div>
