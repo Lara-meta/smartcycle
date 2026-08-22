@@ -69,7 +69,7 @@ function h(mixed $value): string {
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verifier Inventory & Eco Metrics — Smart Cycle</title>
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/verifier-activity.css?v=<?php echo filemtime(__DIR__ . '/../css/verifier-activity.css'); ?>">
+    <link rel="stylesheet" href="../css/verifier-activity.css">
 </head>
 <body>
 
@@ -202,8 +202,8 @@ function h(mixed $value): string {
     </div>
 </div>
 
-<script src="../js/main.js?v=<?php echo filemtime(__DIR__ . '/../js/main.js'); ?>"></script>
-<script src="../js/verifier.js?v=<?php echo filemtime(__DIR__ . '/../js/verifier.js'); ?>"></script>
+<script src="../js/main.js"></script>
+<script src="../js/verifier.js"></script>
 
 </body>
 </html>

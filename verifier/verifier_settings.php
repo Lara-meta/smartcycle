@@ -75,7 +75,7 @@ function h(mixed $value): string {
     <title>Activity Verification - SmartCycle</title>
     
     <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/verifier-activity.css?v=<?php echo filemtime(__DIR__ . '/../css/verifier-activity.css'); ?>">
+    <link rel="stylesheet" href="../css/verifier-activity.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
@@ -187,8 +187,8 @@ function h(mixed $value): string {
     </div>
 </div>
 
-<script src="../js/main.js?v=<?php echo filemtime(__DIR__ . '/../js/main.js'); ?>"></script>
-<script src="../js/verifier.js?v=<?php echo filemtime(__DIR__ . '/../js/verifier.js'); ?>"></script>
+<script src="../js/main.js"></script>
+<script src="../js/verifier.js"></script>
 
 </body>
 </html>
